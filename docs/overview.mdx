@@ -24,17 +24,17 @@ Most automation platforms charge recurring monthly fees that go up as your audie
 
 ---
 
-## Core Stack Components
+## What Is Inside
 
-Instance is built as a modular TypeScript monorepo using Turborepo and pnpm:
+Instance is organized into a few focused apps and packages:
 
-- **Web Dashboard (`apps/web`)**: Next.js 16 frontend with React Flow (`@xyflow/react`). Hosts the AI Sales Chat inbox, Visual Automation Flow Builder, CRM and Kanban board, Audience Lists, Bio Link Studio, Content Scheduler, Performance Analytics, and Workspace Settings.
-- **API Server (`apps/api`)**: NestJS 11 backend serving internal dashboard endpoints, `/api/v1/*` public REST API routes, outbound webhooks, and incoming Meta Graph API webhook ingestion.
-- **Worker Service (`apps/workers`)**: BullMQ background workers processing outbound DMs, public comment replies, Instagram profile enrichment, and scheduled post publishing without blocking HTTP requests.
-- **AI Connectors (`packages/ai-connectors`)**: Unified multi-provider adapter supporting Groq, OpenAI, Anthropic, xAI, DeepSeek, Gemini, OpenRouter, Mistral, Perplexity, and custom OpenAI-compatible endpoints with automatic failover.
-- **Email Connectors (`packages/email-connectors`)**: Dual-write and bulk-sync adapters for Klaviyo, Mailchimp, Kit, Flodesk, and ActiveCampaign.
-- **MCP Server (`packages/mcp`)**: Official `instance-mcp` package enabling Claude Desktop, Cursor, Windsurf, and Claude Code to query leads, manage tags, schedule posts, and trigger automations.
-- **Database and Queues**: PostgreSQL 16 (via Prisma ORM in `packages/prisma`) and Redis 7 for BullMQ queues, rate-limit token buckets, and webhook deduplication.
+- **Web Dashboard (`apps/web`)**: The Next.js dashboard where your team runs Sales Chat, builds visual DM flows, manages the CRM and Kanban board, schedules posts, builds Bio Link pages, and checks analytics.
+- **API Server (`apps/api`)**: The NestJS backend that powers the dashboard, the public REST API, outbound webhooks, and incoming Instagram updates from Meta.
+- **Background Workers (`apps/workers`)**: Handles sending DMs, replying to comments, scoring profiles, and publishing scheduled posts in the background so your dashboard stays fast.
+- **AI Connectors (`packages/ai-connectors`)**: Connects your own AI provider keys (plus custom models) with automatic backup if one provider slows down.
+- **Email Connectors (`packages/email-connectors`)**: Syncs captured leads to Klaviyo, Mailchimp, Kit, Flodesk, and ActiveCampaign.
+- **MCP Server (`packages/mcp`)**: The `instance-mcp` server so Claude Desktop, Cursor, Windsurf, and Claude Code can work directly with your Instance workspace.
+- **Database and Queues (`packages/prisma`)**: PostgreSQL (with Prisma) stores your leads, chats, and flows, while Redis keeps queues and rate limits running smoothly.
 
 ---
 
