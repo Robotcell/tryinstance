@@ -1,0 +1,52 @@
+{
+  "name": "instance-mcp",
+  "version": "0.2.3",
+  "description": "Official Model Context Protocol (MCP) server for Instance AI Sales CRM",
+  "license": "AGPL-3.0",
+  "homepage": "https://tryinstance.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sumamakhan761/tryinstance.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/sumamakhan761/tryinstance/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "instance",
+    "instagram",
+    "crm",
+    "ai-sales",
+    "automation"
+  ],
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "instance-mcp": "dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "test": "vitest run --root ../.. packages/mcp",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.6.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.37",
+    "typescript": "^5.9.3"
+  }
+}

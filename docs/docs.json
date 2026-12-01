@@ -1,0 +1,135 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "Instance",
+  "theme": "mint",
+  "styling": {
+    "eyebrows": "breadcrumbs"
+  },
+  "customCSS": "/custom.css",
+  "colors": {
+    "primary": "#2563EB",
+    "light": "#60A5FA",
+    "dark": "#1D4ED8"
+  },
+  "favicon": {
+    "light": "/images/web-app-manifest-192x192.webp",
+    "dark": "/favicon.svg"
+  },
+  "navbar": {
+    "links": [
+      {
+        "type": "github",
+        "href": "https://github.com/Instance-sale/instance",
+        "label": "Github"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Open App",
+      "href": "https://instance.sale"
+    }
+  },
+  "banner": {
+    "content": "Instance: AI-powered Instagram sales CRM, visual automation engine, and MCP server",
+    "dismissible": true,
+    "type": "info"
+  },
+  "search": {
+    "prompt": "Search for Sales Chat, Automations, CRM, APIs, MCP..."
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "cursor",
+      "vscode"
+    ]
+  },
+  "footer": {
+    "socials": {
+      "website": "https://instance.sale",
+      "github": "https://github.com/Instance-sale/instance"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "pages": [
+          "overview",
+          "installation",
+          "docker",
+          "deployment",
+          "instagram-setup",
+          "meta-app-review",
+          "safety"
+        ]
+      },
+      {
+        "tab": "Features",
+        "pages": [
+          "features/sales-chat",
+          "features/automations",
+          "features/crm",
+          "features/audience",
+          "features/email",
+          "features/bio-links",
+          "features/posting",
+          "features/analytics",
+          "features/workspace"
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "openapi": "/openapi.json",
+        "pages": [
+          "api-reference/introduction",
+          "api-reference/webhooks"
+        ]
+      },
+      {
+        "tab": "MCP Server",
+        "pages": [
+          "mcp/overview",
+          "mcp/clients",
+          "mcp/tools"
+        ]
+      }
+    ]
+  },
+  "description": "Instance is an AI sales CRM that turns your Instagram into a 24/7 sales pipeline. Let AI handle your DMs, qualify leads, schedule posts, and close deals on autopilot.",
+  "logo": {
+    "light": "/images/web-app-manifest-192x192.webp",
+    "dark": "/favicon.svg"
+  },
+  "integrations": {
+    "ga4": {
+      "measurementId": "G-N0BD0ZVNLD"
+    }
+  },
+  "seo": {
+    "metatags": {
+      "description": "Documentation for Instance: the open-source Instagram sales CRM, AI DM agent, visual automation builder, and MCP server.",
+      "keywords": "instance, open source, instagram automation, ai sales crm, manychat alternative, instagram dm automation, instance-mcp",
+      "og:site_name": "Instance",
+      "twitter:card": "summary_large_image",
+      "og:image": "https://www.instance.sale/web-app-manifest-192x192.png"
+    },
+    "organization": {
+      "id": "https://instance.sale/#organization",
+      "name": "Instance",
+      "legalName": "Instance",
+      "url": "https://instance.sale",
+      "logo": "https://www.instance.sale/web-app-manifest-192x192.png",
+      "sameAs": [
+        "https://github.com/Instance-sale/instance"
+      ]
+    },
+    "indexing": "all"
+  },
+  "thumbnails": {
+    "background": "/images/web-app-manifest-192x192.webp"
+  }
+}

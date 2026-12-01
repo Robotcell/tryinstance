@@ -1,0 +1,1095 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id             String       @id @default(cuid())
+  name           String?
+  email          String       @unique
+  emailVerified  DateTime?
+  image          String?
+  role           UserRole     @default(VIEWER)
+  companyId      String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  accounts              Account[]
+  ownedCompanies        Company[]      @relation("CompanyOwner")
+  invitations           Invitation[]   @relation("InvitedBy")
+  sessions              Session[]
+  assignedConversations Conversation[] @relation("ConversationAssignee")
+  notifications         Notification[]
+  company               Company?       @relation("CompanyMembers", fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([email])
+  @@index([companyId])
+}
+
+model Company {
+  id                   String                @id @default(cuid())
+  name                 String
+  companyId            String                @unique
+  dashboardKey         String                @unique @default(cuid())
+  instagramHandle      String?
+  ownerId              String
+  ownerName            String?
+  ownerRole            String?
+  numberOfEmployees    Int?
+  websiteUrl           String?
+  companyEmail         String?
+  companyImage         String?
+  companyDescription   String?
+  customSalesPrompt    String?               @db.Text // Streamlined prompt: how AI communicates in sales chat
+  customStatuses       Json? // Array of custom status names e.g. ["New", "Engaged", "Qualified"]
+  customTags           Json? // Array of tag names e.g. ["VIP", "Hot Lead"]
+  cannedShortcuts              Json? // Array of { id, shortcut, title, message }
+  setupComplete                Boolean               @default(false)
+  restrictMaintainerToAssigned Boolean               @default(false)
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  owner                User                  @relation("CompanyOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  instagramAccounts    InstagramAccount[]
+  invitations          Invitation[]
+  users                User[]                @relation("CompanyMembers")
+  profileScoringPrompt ProfileScoringPrompt?
+  salesPrompt          SalesPrompt?
+  qualificationScores  QualificationScore[]
+  notifications        Notification[]
+  aiConnectors         CompanyAiConnector[]
+  aiExecutionLogs      AiExecutionLog[]
+  emailConnectors      CompanyEmailConnector[]
+  bioPage              BioPage?
+  audienceLists        AudienceList[]
+  scheduledPosts       InstagramScheduledPost[]
+  apiKeys              ApiKey[]
+  webhookEndpoints     WebhookEndpoint[]
+
+  @@index([companyId])
+  @@index([ownerId])
+}
+
+model Invitation {
+  id         String    @id @default(cuid())
+  email      String
+  role       UserRole
+  companyId  String
+  token      String    @unique
+  invitedBy  String
+  expiresAt  DateTime
+  acceptedAt DateTime?
+  createdAt  DateTime  @default(now())
+  company    Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  inviter    User      @relation("InvitedBy", fields: [invitedBy], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([email])
+  @@index([companyId])
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model InstagramAccount {
+  id                   String                  @id @default(cuid())
+  companyId            String
+  instagramUserId      String                  @unique
+  username             String
+  profilePictureUrl    String?
+  followersCount       Int?
+  webhookUserId        String?
+  facebookPageId       String?
+  accountType          String? // "PERSONAL", "CREATOR", "BUSINESS" - from Instagram API
+  accessToken          String
+  accessTokenExpiresAt DateTime?
+  isActive             Boolean                 @default(true)
+  connectedAt          DateTime                @default(now())
+  updatedAt            DateTime                @updatedAt
+  automationFolders    AutomationFolder[]
+  conversations        Conversation[]
+  userProfiles         InstagramUserProfile[]
+  health               InstagramAccountHealth?
+  queueJobs            QueueJob[]
+  errorLogs            ApiErrorLog[]
+  storyMentions        StoryMention[]
+  scheduledPosts        InstagramScheduledPost[]
+  icebreakers          Json? // Array of { question: string, payload: string, automationId?: string }
+  company              Company                 @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId])
+  @@index([instagramUserId])
+  @@index([webhookUserId])
+  @@index([facebookPageId])
+}
+
+// Track API usage and account health per client
+model InstagramAccountHealth {
+  id                 String @id @default(cuid())
+  instagramAccountId String @unique
+
+  // Rate Limit Tracking
+  apiCallsThisHour Int       @default(0)
+  apiCallsToday    Int       @default(0)
+  messagesThisHour Int       @default(0)
+  messagesToday    Int       @default(0)
+  lastApiCallAt    DateTime?
+  hourlyResetAt    DateTime?
+  dailyResetAt     DateTime?
+
+  // Account Status
+  status       AccountHealthStatus @default(HEALTHY)
+  isPaused     Boolean             @default(false)
+  pausedReason String?
+  pausedAt     DateTime?
+  resumeAt     DateTime? // Auto-resume time
+
+  // Restriction Tracking
+  lastErrorCode     String?
+  lastErrorMessage  String?
+  consecutiveErrors Int       @default(0)
+  lastRestrictionAt DateTime?
+  restrictionCount  Int       @default(0)
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  instagramAccount InstagramAccount @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+}
+
+// Queue job tracking for reliability
+model QueueJob {
+  id                 String       @id @default(cuid())
+  instagramAccountId String
+  jobType            QueueJobType
+  jobId              String       @unique // BullMQ job ID
+
+  // Job Data
+  payload     Json
+  priority    Int  @default(0)
+  attempts    Int  @default(0)
+  maxAttempts Int  @default(3)
+
+  // Status
+  status       QueueJobStatus @default(PENDING)
+  errorMessage String?
+  result       Json?
+
+  // Timing
+  scheduledFor DateTime?
+  startedAt    DateTime?
+  completedAt  DateTime?
+  createdAt    DateTime  @default(now())
+
+  instagramAccount InstagramAccount @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+
+  @@index([instagramAccountId])
+  @@index([status])
+  @@index([jobType])
+}
+
+// Error log for debugging and analysis
+model ApiErrorLog {
+  id                 String       @id @default(cuid())
+  instagramAccountId String
+  errorCode          String
+  errorType          ApiErrorType
+  errorMessage       String       @db.Text
+  endpoint           String
+  requestPayload     Json?
+  responseBody       Json?
+  automationId       String?
+  userId             String?
+  occurredAt         DateTime     @default(now())
+
+  instagramAccount InstagramAccount @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+
+  @@index([instagramAccountId])
+  @@index([errorCode])
+  @@index([occurredAt])
+}
+
+// Captured Instagram user profile data for lead qualification
+model InstagramUserProfile {
+  id                       String              @id @default(cuid())
+  instagramAccountId       String // The client's IG account
+  instagramUserId          String // The user being profiled
+  username                 String?
+  fullName                 String?
+  profilePictureUrl        String?
+  email                    String?
+  phone                    String?
+  biography                String?             @db.Text
+  website                  String?
+  externalUrl              String?
+  followersCount           Int?
+  followingCount           Int?
+  mediaCount               Int?
+  isFollowingBusiness      Boolean?
+  isBusinessFollowing      Boolean?
+  isVerified               Boolean?
+  isBusinessAccount        Boolean?
+  isBrandedContentCreator  Boolean?
+  accountType              String?
+  category                 String?
+  qualificationScore       Float?
+  qualificationSummary     String?             @db.Text
+  isQualified              Boolean?
+  qualifiedAt              DateTime?
+  inSalesChat              Boolean?            @default(false)
+  salesChatActivatedAt     DateTime?
+  status                   String?
+  tags                     Json?
+  firstInteractionType     String?
+  firstInteractionAt       DateTime?
+  lastProfileFetchAt       DateTime            @default(now())
+  createdAt                DateTime            @default(now())
+  updatedAt                DateTime            @updatedAt
+  instagramAccount         InstagramAccount    @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+  qualificationScoreRecord QualificationScore?
+
+  @@unique([instagramAccountId, instagramUserId])
+  @@index([instagramAccountId])
+  @@index([instagramUserId])
+  @@index([isQualified])
+  @@index([inSalesChat])
+}
+
+// Captured contact info (email/phone) from automations (Wait-for-Reply, etc.)
+model ContactCapture {
+  id                   String               @id @default(cuid())
+  instagramAccountId   String
+  instagramUserId      String
+  username             String?
+  emails               Json? // array of strings
+  phoneNumbers         Json? // array of strings
+  targetAudienceListId String?
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+
+  audienceListMembers  AudienceListMember[]
+
+  @@unique([instagramAccountId, instagramUserId])
+  @@index([instagramAccountId])
+  @@index([instagramUserId])
+}
+
+// Grouping/segmentation for captured contacts by product or campaign
+model AudienceList {
+  id          String               @id @default(cuid())
+  companyId   String
+  name        String
+  description String?
+  color       String               @default("blue")
+  isPinned    Boolean              @default(false)
+  pinnedOrder Int                  @default(0)
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  company     Company              @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  members     AudienceListMember[]
+
+  @@index([companyId])
+  @@index([isPinned, pinnedOrder])
+}
+
+// Membership linking ContactCapture to AudienceList
+model AudienceListMember {
+  id               String         @id @default(cuid())
+  audienceListId   String
+  contactCaptureId String
+  createdAt        DateTime       @default(now())
+
+  audienceList     AudienceList   @relation(fields: [audienceListId], references: [id], onDelete: Cascade)
+  contactCapture   ContactCapture @relation(fields: [contactCaptureId], references: [id], onDelete: Cascade)
+
+  @@unique([audienceListId, contactCaptureId])
+  @@index([audienceListId])
+  @@index([contactCaptureId])
+}
+
+model BackgroundJob {
+  id String @id @default(cuid())
+
+  jobType            String
+  payload            Json
+  status             String    @default("PENDING")
+  priority           Int       @default(5)
+  attempts           Int       @default(0)
+  maxAttempts        Int       @default(3)
+  lastError          String?   @db.Text
+  runAfter           DateTime  @default(now()) // Don't run until this time
+  lockedAt           DateTime? // When a worker claimed this job
+  lockedBy           String? // Worker ID that claimed the job
+  createdAt          DateTime  @default(now())
+  startedAt          DateTime?
+  completedAt        DateTime?
+  instagramAccountId String?
+
+  @@index([status, runAfter, priority]) // Main query index
+  @@index([instagramAccountId, status]) // Per-account queries
+  @@index([jobType, status]) // Per-type queries
+  @@index([lockedAt]) // Stale lock cleanup
+}
+
+// Company-specific AI prompts for profile scoring
+model ProfileScoringPrompt {
+  id                   String   @id @default(cuid())
+  companyId            String   @unique
+  profileScoringPrompt String   @db.Text // Large text field for profile scoring prompt
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+  company              Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId])
+}
+
+// Company-specific AI prompts for sales messages
+model SalesPrompt {
+  id          String   @id @default(cuid())
+  companyId   String   @unique
+  salesPrompt String   @db.Text // Large text field for sales prompt
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  company     Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId])
+}
+
+// AI-generated qualification scores for Instagram profiles
+model QualificationScore {
+  id                     String               @id @default(cuid())
+  instagramUserProfileId String               @unique
+  companyId              String
+  summary                String               @db.Text // AI-generated summary
+  isQualified            Boolean // Qualified or not qualified
+  qualificationScore     Float // Numeric score (0-100)
+  factors                Json // Additional scoring factors (JSON object)
+  scoredAt               DateTime             @default(now())
+  createdAt              DateTime             @default(now())
+  instagramUserProfile   InstagramUserProfile @relation(fields: [instagramUserProfileId], references: [id], onDelete: Cascade)
+  company                Company              @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([instagramUserProfileId])
+  @@index([companyId])
+  @@index([isQualified])
+  @@index([qualificationScore])
+}
+
+model AutomationFolder {
+  id                 String             @id @default(cuid())
+  instagramAccountId String
+  name               String
+  description        String?
+  color              String?
+  parentId           String?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  automations        Automation[]
+  instagramAccount   InstagramAccount   @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+  parent             AutomationFolder?  @relation("FolderHierarchy", fields: [parentId], references: [id])
+  children           AutomationFolder[] @relation("FolderHierarchy")
+
+  @@index([instagramAccountId])
+  @@index([parentId])
+}
+
+model Automation {
+  id               String                @id @default(cuid())
+  folderId         String
+  name             String
+  description      String?
+  isActive         Boolean               @default(false)
+  triggerType      AutomationTriggerType
+  mediaId          String?
+  mediaType        String?
+  triggerKeywords  String[]
+  triggerMatchType String?
+  flowData         Json?
+  roundRobinCursor Int                   @default(0)
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+  folder           AutomationFolder      @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  executions       AutomationExecution[]
+  nodes            AutomationNode[]
+
+  @@index([folderId])
+  @@index([triggerType])
+}
+
+model AutomationNode {
+  id           String             @id @default(cuid())
+  automationId String
+  nodeId       String
+  type         AutomationNodeType
+  position     Json
+  config       Json
+  nextNodeIds  String[]
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  automation   Automation         @relation(fields: [automationId], references: [id], onDelete: Cascade)
+
+  @@unique([automationId, nodeId])
+  @@index([automationId])
+}
+
+model AutomationExecution {
+  id              String          @id @default(cuid())
+  automationId    String
+  instagramUserId String
+  conversationId  String?
+  status          ExecutionStatus @default(PENDING)
+  currentNodeId   String?
+  variables       Json?
+  errorMessage    String?
+  startedAt       DateTime        @default(now())
+  completedAt     DateTime?
+  automation      Automation      @relation(fields: [automationId], references: [id], onDelete: Cascade)
+  steps           ExecutionStep[]
+
+  @@index([automationId])
+  @@index([instagramUserId])
+}
+
+model ExecutionStep {
+  id           String              @id @default(cuid())
+  executionId  String
+  nodeId       String
+  status       String
+  input        Json?
+  output       Json?
+  errorMessage String?
+  executedAt   DateTime            @default(now())
+  execution    AutomationExecution @relation(fields: [executionId], references: [id], onDelete: Cascade)
+
+  @@index([executionId])
+}
+
+model Conversation {
+  id                  String    @id @default(cuid())
+  instagramAccountId  String
+  participantId       String
+  participantUsername String?
+  lastMessageAt       DateTime?
+  isAutomated         Boolean   @default(false)
+
+  // AI Sales Chat Control
+  isAiActive            Boolean   @default(true) // Per-conversation AI toggle
+  automationPausedUntil DateTime? // Timestamp until which automations and AI are paused for human takeover
+
+  // Sales Funnel Tracking
+  currentFunnelStage String? // Current stage: INITIAL_CONTACT, INTEREST_QUALIFICATION, etc.
+  funnelStageHistory Json? // Array of { stage: string, timestamp: DateTime, notes?: string }
+
+  // Engagement Tracking
+  lastEngagementAt  DateTime? // Last time user engaged (reaction, seen, etc.)
+  engagementSummary Json? // Summary of engagement patterns: { totalReactions: 5, seenButNotReplied: 3, lastReactionType: "LOVE" }
+
+  sentAssets               Json? // Track assets sent to this conversation
+  aiAgentConfig            Json? // Per-funnel AI context from ACTION_AI_AGENT node
+  assignedToUserId         String?
+  assignedAt               DateTime?
+  archivedAt               DateTime?
+  createdAt                DateTime                  @default(now())
+  updatedAt                DateTime                  @updatedAt
+  instagramAccount         InstagramAccount          @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+  assignedTo               User?                     @relation("ConversationAssignee", fields: [assignedToUserId], references: [id], onDelete: SetNull)
+  messages                 Message[]
+  pendingFollowUps         PendingFollowUp[]
+  humanFollowUpSuggestions HumanFollowUpSuggestion[]
+
+  @@unique([instagramAccountId, participantId])
+  @@index([instagramAccountId])
+  @@index([isAiActive])
+  @@index([automationPausedUntil])
+  @@index([currentFunnelStage])
+  @@index([lastEngagementAt])
+  @@index([assignedToUserId])
+  @@index([archivedAt])
+}
+
+model Message {
+  id             String           @id @default(cuid())
+  conversationId String
+  instagramMsgId String?          @unique
+  direction      MessageDirection
+  content        String
+  messageType    String           @default("TEXT")
+  automationId   String?
+  nodeId         String?
+  sentAt         DateTime         @default(now())
+  deliveredAt    DateTime?
+  readAt         DateTime?
+
+  // Engagement Tracking
+  reactionType   String? // "LOVE", "LIKE", "DISLIKE", "LAUGH", "ANGRY", "SAD", "WOW"
+  reactionAt     DateTime? // When the reaction was added
+  seenAt         DateTime? // When the message was seen by recipient
+  engagementData Json? // Additional engagement metadata
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId])
+  @@index([reactionType])
+  @@index([seenAt])
+}
+
+model PendingFollowUp {
+  id                 String @id @default(cuid())
+  conversationId     String
+  instagramAccountId String
+  instagramUserId    String
+
+  followUpNumber    Int // 1 = first follow-up (8h), 2 = second (16h)
+  scheduledFor      DateTime // When to send this follow-up
+  message           String?      @db.Text // AI-generated follow-up message (null = generate on send)
+  status            String       @default("PENDING") // PENDING, SENT, CANCELLED
+  sentAt            DateTime?
+  originalMessageId String? // Message ID that triggered this follow-up
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+  conversation      Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId])
+  @@index([status, scheduledFor]) // For efficient cron queries
+  @@index([instagramAccountId, instagramUserId])
+}
+
+model HumanFollowUpSuggestion {
+  id               String   @id @default(cuid())
+  conversationId   String
+  followUpType     String // "36h" or "48h"
+  suggestedMessage String   @db.Text
+  generatedAt      DateTime @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@unique([conversationId, followUpType])
+  @@index([conversationId])
+}
+
+model BetaTesterApplication {
+  id                  String   @id @default(cuid())
+  name                String
+  email               String
+  instagramHandle     String
+  buildingOnInstagram Json
+  goals               Json?
+  currentTools        Json?
+  timeline            String?
+  audienceSize        String?
+  biggestProblem      String?
+  wantedFeature       String?  @db.Text
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@index([email])
+  @@index([instagramHandle])
+  @@index([createdAt])
+}
+
+enum UserRole {
+  OWNER
+  ADMIN
+  MAINTAINER
+  VIEWER
+}
+
+enum AutomationTriggerType {
+  DM_RECEIVED
+  DM_KEYWORD
+  COMMENT_POST
+  COMMENT_REEL
+  LIVE_COMMENT
+  STORY_MENTION
+  STORY_REPLY
+  NEW_FOLLOWER
+}
+
+enum AutomationNodeType {
+  TRIGGER_DM
+  TRIGGER_COMMENT
+  TRIGGER_LIVE_COMMENT
+  TRIGGER_STORY
+  TRIGGER_FOLLOWER
+  ACTION_SEND_DM
+  ACTION_REPLY_DM
+  ACTION_REPLY_COMMENT
+  ACTION_WAIT
+  ACTION_WAIT_FOR_REPLY
+  ACTION_CONDITION
+  ACTION_SET_VARIABLE
+  ACTION_PROFILE_SCORING
+  ACTION_AI_AGENT
+  FLOW_SPLIT
+  FLOW_RANDOM
+  FLOW_END
+}
+
+enum ExecutionStatus {
+  PENDING
+  RUNNING
+  WAITING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum MessageDirection {
+  INBOUND
+  OUTBOUND
+}
+
+enum AccountHealthStatus {
+  HEALTHY // All good
+  WARNING // Approaching limits
+  THROTTLED // Hit rate limit, waiting
+  RESTRICTED // Instagram restriction detected
+  BLOCKED // Account blocked/banned
+}
+
+enum QueueJobType {
+  FETCH_PROFILE
+  SEND_DM
+  REPLY_COMMENT
+  SEND_MEDIA
+}
+
+enum QueueJobStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+  DELAYED // Waiting due to rate limit
+}
+
+enum ApiErrorType {
+  RATE_LIMIT // 429 errors
+  PERMISSION // Access denied
+  NOT_FOUND // User/resource not found
+  VALIDATION // Invalid parameters
+  RESTRICTION // Account restricted
+  NETWORK // Connection issues
+  UNKNOWN // Other errors
+}
+
+model StoryMention {
+  id                 String    @id @default(cuid())
+  instagramAccountId String
+  instagramUserId    String
+  username           String?
+  followerCount      Int?
+  mediaUrl           String?   @db.Text
+  storyExpiresAt     DateTime?
+  repostStatus       String    @default("PENDING") // PENDING, REPOSTED, DISMISSED
+  dynamicPromoCode   String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  instagramAccount InstagramAccount @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+
+  @@index([instagramAccountId])
+  @@index([instagramUserId])
+  @@index([repostStatus])
+}
+
+enum NotificationType {
+  MILESTONE
+  STORY_MENTION
+  QUALIFIED_LEAD
+  AUTOMATION_ALERT
+  SYSTEM
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  companyId String
+  userId    String?
+  type      NotificationType @default(SYSTEM)
+  title     String
+  message   String
+  metadata  Json?
+  linkUrl   String?
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  company   Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user      User?            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, isRead])
+  @@index([companyId, createdAt])
+  @@index([userId])
+}
+
+model CompanyAiConnector {
+  id               String             @id @default(cuid())
+  companyId        String
+  providerKey      String // "groq", "openai", "anthropic", "xai", "deepseek", "gemini", "openrouter", "mistral", "perplexity", or "custom_*"
+  name             String? // Friendly display name for custom connectors (e.g. "My Custom Groq", "AI Fiesta", "Qwen 2.5")
+  baseUrl          String? // Custom base URL (e.g. "https://api.groq.com/openai/v1")
+  encryptedApiKey  String             @db.Text
+  organizationId   String?
+  modelId          String // Active model ID (selected from list or custom typed)
+  cachedModels     Json? // Cached array of models from provider API
+  isActive         Boolean            @default(true)
+  isDefaultPrimary Boolean            @default(false)
+  fallbackTier     Int                @default(1) // 1 = Primary, 2 = Secondary, 3 = Emergency
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  company          Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  models           AiConnectorModel[]
+
+  @@unique([companyId, providerKey])
+  @@index([companyId, isActive, fallbackTier])
+}
+
+model AiConnectorModel {
+  id           String             @id @default(cuid())
+  connectorId  String
+  modelId      String
+  displayAlias String?
+  temperature  Float?             @default(0.7)
+  maxTokens    Int?               @default(350)
+  isEnabled    Boolean            @default(true)
+  supportsJson Boolean            @default(false)
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  connector    CompanyAiConnector @relation(fields: [connectorId], references: [id], onDelete: Cascade)
+
+  @@unique([connectorId, modelId])
+  @@index([connectorId])
+}
+
+model AiExecutionLog {
+  id                   String   @id @default(cuid())
+  companyId            String
+  conversationId       String?
+  providerKey          String
+  modelId              String
+  inputTokens          Int?
+  outputTokens         Int?
+  latencyMs            Int?
+  estimatedCost        Float?
+  wasFallback          Boolean  @default(false)
+  fallbackFromProvider String?
+  status               String   @default("SUCCESS")
+  createdAt            DateTime @default(now())
+  company              Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, createdAt])
+  @@index([companyId, providerKey])
+}
+
+model CompanyEmailConnector {
+  id              String                  @id @default(cuid())
+  companyId       String
+  providerKey     String                  // "klaviyo", "mailchimp", "kit", "flodesk", "activecampaign"
+  name            String?                 // Friendly label (e.g. "Main Shopify Klaviyo")
+  encryptedApiKey String                  @db.Text
+  apiEndpoint     String?                 // Data center for Mailchimp ("us20") or URL for ActiveCampaign
+  defaultListId   String?                 // Default remote Audience / List / Segment ID
+  defaultTag      String?                 // Default tag applied to new subscribers
+  isActive        Boolean                 @default(true)
+  isDefault       Boolean                 @default(false)
+  lastPingAt      DateTime?
+  lastPingStatus  String?                 // "SUCCESS", "FAILED"
+  lastError       String?                 @db.Text
+  createdAt       DateTime                @default(now())
+  updatedAt       DateTime                @updatedAt
+  company         Company                 @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  syncLogs        EmailConnectorSyncLog[]
+
+  @@unique([companyId, providerKey])
+  @@index([companyId, isActive])
+}
+
+model EmailConnectorSyncLog {
+  id                String                @id @default(cuid())
+  connectorId       String
+  contactCaptureId  String?
+  bioLeadId         String?
+  email             String
+  providerContactId String?
+  status            String                // "SUCCESS", "FAILED"
+  errorMessage      String?               @db.Text
+  source            String?               // "automation_dm", "ai_agent", "sales_prompt", "bio_page"
+  syncedAt          DateTime              @default(now())
+  connector         CompanyEmailConnector @relation(fields: [connectorId], references: [id], onDelete: Cascade)
+
+  @@index([connectorId, status])
+  @@index([email])
+}
+
+model BioPage {
+  id              String               @id @default(cuid())
+  companyId       String               @unique
+  slug            String               @unique
+  displayName     String               @default("")
+  location        String?
+  bio             String?              @db.Text
+  avatarUrl       String?
+  coverType       String               @default("mesh") // "mesh", "color", "image"
+  coverColor      String?              @default("#2f5c50")
+  coverImage      String?
+  themePreset     String               @default("instance-mesh")
+  themeConfig     Json?
+  leadCaptureConfig Json?              // { enabled: boolean, headline: string, description: string, showName: boolean, showEmail: boolean, showPhone: boolean, buttonText: string, successMessage: string, tag: string }
+  contactCardConfig Json?              // { enabled: boolean, headline: string, buttonText: string, name: string, title: string, company: string, phone: string, email: string, website: string, note: string }
+  sectionOrder    Json?                // Array of { id: string, enabled: boolean }
+  pixelConfig     Json?                // { metaPixelId?: string, tiktokPixelId?: string, googleAnalyticsId?: string, trackPageView?: boolean, trackLead?: boolean, trackCheckout?: boolean }
+  mediaConfig     Json?                // Array of { id: string, platform: 'youtube' | 'spotify' | 'instagram', url: string, title?: string, displayFormat: 'inline' | 'expandable', isActive: boolean }
+  categoryTabs    Json?                // { enabled: boolean, tabs: string[] }
+  isPublished     Boolean              @default(true)
+  seoTitle        String?
+  seoDescription  String?
+  faqTitle        String?              @default("Frequently Asked Questions")
+  faqSubtitle     String?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  company         Company              @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  socialButtons   BioSocialButton[]
+  links           BioLink[]
+  products        BioProduct[]
+  leads           BioLead[]
+  faqs            BioFaq[]
+  analyticsEvents BioAnalyticsEvent[]
+
+  @@index([slug])
+  @@index([companyId])
+}
+
+model BioProduct {
+  id            String   @id @default(cuid())
+  bioPageId     String
+  title         String
+  description   String?
+  imageUrl      String?
+  price         String?  // e.g. "$49"
+  originalPrice String?  // e.g. "$99"
+  buttonText    String   @default("Buy Now")
+  url           String
+  badge         String?  // e.g. "Best Seller" or "-50%"
+  order         Int      @default(0)
+  isActive      Boolean  @default(true)
+  clicksCount   Int      @default(0)
+  startDate     DateTime?
+  endDate       DateTime?
+  showCountdown Boolean  @default(false)
+  expirationAction String @default("hide") // "hide" | "disabled" | "redirect"
+  redirectUrl   String?
+  category      String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  bioPage       BioPage  @relation(fields: [bioPageId], references: [id], onDelete: Cascade)
+
+  @@index([bioPageId, order])
+}
+
+model BioLead {
+  id        String   @id @default(cuid())
+  bioPageId String
+  name      String?
+  email     String?
+  phone     String?
+  tag       String?  @default("bio-link-lead")
+  createdAt DateTime @default(now())
+  bioPage   BioPage  @relation(fields: [bioPageId], references: [id], onDelete: Cascade)
+
+  @@index([bioPageId, createdAt])
+}
+
+model BioSocialButton {
+  id          String   @id @default(cuid())
+  bioPageId   String
+  platform    String   // "instagram", "whatsapp", "tiktok", "youtube", "email", "phone", etc.
+  value       String
+  order       Int      @default(0)
+  isActive    Boolean  @default(true)
+  clicksCount Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  bioPage     BioPage  @relation(fields: [bioPageId], references: [id], onDelete: Cascade)
+
+  @@index([bioPageId, order])
+}
+
+model BioLink {
+  id              String               @id @default(cuid())
+  bioPageId       String
+  title           String
+  subtitle        String?
+  url             String
+  iconUrl         String?
+  iconName        String?
+  badgeText       String?
+  linkType        String               @default("standard") // "standard" | "dm_trigger"
+  dmChannel       String?              // "instagram" | "whatsapp"
+  dmKeyword       String?              // e.g. "VIP BUNDLE"
+  order           Int                  @default(0)
+  isActive        Boolean              @default(true)
+  clicksCount     Int                  @default(0)
+  startDate       DateTime?
+  endDate         DateTime?
+  showCountdown   Boolean              @default(false)
+  expirationAction String              @default("hide") // "hide" | "disabled" | "redirect"
+  redirectUrl     String?
+  isGated         Boolean              @default(false)
+  gateType        String?              @default("passcode") // "passcode" | "email"
+  passcode        String?
+  gateHint        String?
+  category        String?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  bioPage         BioPage              @relation(fields: [bioPageId], references: [id], onDelete: Cascade)
+  analyticsEvents BioAnalyticsEvent[]
+
+  @@index([bioPageId, order])
+}
+
+model BioFaq {
+  id        String   @id @default(cuid())
+  bioPageId String
+  question  String
+  answer    String   @db.Text
+  order     Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  bioPage   BioPage  @relation(fields: [bioPageId], references: [id], onDelete: Cascade)
+
+  @@index([bioPageId, order])
+}
+
+model BioAnalyticsEvent {
+  id         String   @id @default(cuid())
+  bioPageId  String
+  bioLinkId  String?
+  platform   String?  // e.g. "whatsapp", "instagram", "phone", "email"
+  type       String   // "view" or "click"
+  targetUrl  String?
+  referrer   String?
+  deviceType String?  // "mobile", "tablet", "desktop"
+  country    String?
+  createdAt  DateTime @default(now())
+  bioPage    BioPage  @relation(fields: [bioPageId], references: [id], onDelete: Cascade)
+  bioLink    BioLink? @relation(fields: [bioLinkId], references: [id], onDelete: SetNull)
+
+  @@index([bioPageId, createdAt])
+  @@index([bioLinkId, type])
+  @@index([bioPageId, platform])
+}
+
+
+enum InstagramPostType {
+  IMAGE
+  REEL
+  CAROUSEL
+  STORY
+}
+
+enum InstagramPostStatus {
+  DRAFT
+  SCHEDULED
+  PROCESSING
+  PUBLISHED
+  FAILED
+}
+
+model InstagramScheduledPost {
+  id                 String              @id @default(cuid())
+  companyId          String
+  instagramAccountId String
+  mediaUrls          String[]
+  coverUrl           String?             @db.Text
+  mediaType          InstagramPostType   @default(IMAGE)
+  caption            String?             @db.Text
+  scheduledAt        DateTime
+  status             InstagramPostStatus @default(SCHEDULED)
+  instagramMediaId   String?
+  publishedUrl       String?
+  errorMessage       String?             @db.Text
+  automationRuleId   String?
+  backgroundJobId    String?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  company            Company             @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  instagramAccount   InstagramAccount    @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+
+  @@index([companyId])
+  @@index([instagramAccountId])
+  @@index([status])
+  @@index([scheduledAt])
+}
+
+model ApiKey {
+  id          String    @id @default(cuid())
+  companyId   String
+  name        String
+  keyPrefix   String    @default("inst_live_")
+  keyHash     String    @unique
+  displayKey  String
+  lastUsedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  company     Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId])
+  @@index([keyHash])
+}
+
+model WebhookEndpoint {
+  id              String    @id @default(cuid())
+  companyId       String
+  url             String
+  description     String?
+  secret          String
+  events          String[]  @default(["contact.info_captured", "message.received", "lead.qualified", "post.scheduled", "post.published", "automation.triggered"])
+  isActive        Boolean   @default(true)
+  lastTriggeredAt DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  company         Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId])
+}

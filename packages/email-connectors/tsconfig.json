@@ -1,0 +1,20 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "declaration": true,
+    "incremental": false,
+    "baseUrl": "./",
+    "paths": {
+      "@instance/types": [
+        "../types/dist/index"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*"
+  ]
+}

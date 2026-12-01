@@ -1,0 +1,88 @@
+# Instance
+
+> AI-powered sales CRM that turns Instagram leads into real conversations, follow-ups, and booked calls automatically.
+
+Instance is an AI Sales CRM designed specifically for Instagram. It transforms your Instagram DMs and engaged commenters into qualified leads, automated follow-ups, and booked sales calls. Built for creators, coaches, businesses, and brands who sell or grow on Instagram.
+
+## Core Features
+
+- [AI Sales Chat](https://tryinstance.vercel.app): 24/7 AI-powered Instagram DM conversations that handle inquiries, qualify leads, and close deals automatically
+- [CRM Dashboard](https://tryinstance.vercel.app): Unified dashboard for managing leads, conversations, automations, and analytics
+- [Lead Qualification](https://tryinstance.vercel.app): Automatically qualify leads from DMs and comments, capture emails and phone numbers
+- [Sales Automation](https://tryinstance.vercel.app): Build custom automation workflows with visual flow builder for follow-ups, asset sending, and lead nurturing
+- [Analytics](https://tryinstance.vercel.app): Track engagement metrics, conversion funnels, and sales performance
+- [Follow-up System](https://tryinstance.vercel.app): Automated follow-up sequences to nurture leads through the sales funnel
+
+## Getting Started
+
+- [Sign Up](https://tryinstance.vercel.app/signup): Create your free account to start converting Instagram leads
+- [Login](https://tryinstance.vercel.app/login): Access your Instance dashboard
+- [Setup Guide](https://tryinstance.vercel.app/setup): Connect your Instagram account and configure your sales automation
+
+## Product Information
+
+- [Privacy Policy](https://tryinstance.vercel.app/privacy-policy): How we handle your data and privacy
+- [Terms of Service](https://tryinstance.vercel.app/terms): Terms and conditions for using Instance
+- [Homepage](https://tryinstance.vercel.app): Learn more about Instance and its features
+
+## Technical Details
+
+Instance uses Instagram's official APIs and follows Meta's developer guidelines. The platform includes account health monitoring, rate limit management, and safe integration with Instagram accounts. Built with Next.js, React, Prisma, and PostgreSQL.
+
+### API Integration Example
+
+When implementing Instagram API authentication, you might encounter error 401 (Unauthorized) if your access token expires. Instance handles this automatically:
+
+```javascript
+// Instance automatically refreshes expired tokens
+const response = await fetch('https://graph.instagram.com/me/messages', {
+  headers: {
+    'Authorization': `Bearer ${accessToken}`,
+    'Content-Type': 'application/json'
+  }
+});
+
+if (response.status === 401) {
+  // Instance refreshes token and retries automatically
+  const newToken = await refreshAccessToken();
+  // Retry request with new token
+}
+```
+
+### Common Pitfalls
+
+**Pitfall 1: Using unofficial APIs**
+- **Problem:** Some tools use web scraping or unofficial APIs, violating Instagram's Terms of Service
+- **Solution:** Instance uses only official Meta Graph API endpoints as documented in [Meta for Developers](https://developers.facebook.com/docs/instagram-api)
+- **Result:** Account remains safe, no risk of restrictions
+
+**Pitfall 2: Rate limit violations**
+- **Problem:** Sending too many requests too quickly triggers rate limits (error 429)
+- **Solution:** Instance includes built-in rate limit management and request queuing
+- **Result:** Requests are automatically throttled to stay within Instagram's limits
+
+**Pitfall 3: Generic AI responses**
+- **Problem:** AI responses that don't match your brand voice hurt conversion rates
+- **Solution:** Instance learns your specific tone, avoids robotic formatting, uses natural delays
+- **Result:** Conversations feel authentic and maintain your brand voice
+
+### Comparison: Instance vs Alternatives
+
+| Feature | Instance | Manual DM Management | Generic Chatbots |
+|---------|----------|---------------------|------------------|
+| 24/7 availability | ✅ Yes | ❌ No | ✅ Yes |
+| Lead qualification | ✅ AI scoring | ⚠️ Manual review | ⚠️ Basic keywords |
+| Instagram API compliance | ✅ Official APIs only | N/A | ⚠️ Varies |
+| Rate limit handling | ✅ Automatic | ⚠️ Manual | ⚠️ Varies |
+| Follow-up automation | ✅ Smart sequences | ❌ Manual | ⚠️ Basic |
+
+### References
+
+- [Meta for Developers - Instagram API](https://developers.facebook.com/docs/instagram-api)
+- [Meta Business Help Center - Messaging](https://www.facebook.com/business/help/994476827272050)
+- [Instagram Professional Account Setup](https://help.instagram.com/502981923235522)
+
+## Optional
+
+- [FAQ](https://tryinstance.vercel.app#faq): Frequently asked questions about Instance
+- [Documentation](https://github.com/sumamakhan761/tryinstance/tree/main/docs): Technical documentation and guides

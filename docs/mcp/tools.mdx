@@ -1,0 +1,115 @@
+---
+title: "MCP Tools Reference"
+description: "Complete reference of all 54 tools exposed by instance-mcp across Workspace, Contacts, Sales Chat, Automations, Audience Lists, Bio Links, Posting, Analytics, and Webhooks."
+---
+
+Once connected, your AI assistant gets access to **54 tools** covering almost every action available in the Instance dashboard.
+
+---
+
+## Workspace and Configuration
+
+| Tool Name | What It Does |
+| :--- | :--- |
+| `instance_workspace_info` | Inspect connected Instagram account details, username, and workspace metadata (alias: `instance_get_workspace_info`) |
+| `instance_get_tags` | List all custom lead tags configured in your workspace |
+| `instance_create_tag` | Create a new lead tag in your workspace |
+| `instance_delete_tag` | Delete a lead tag from your workspace |
+| `instance_get_pipelines` | List all configured CRM pipeline stages and tags |
+| `instance_list_team_members` | List assignable teammates (`OWNER`, `ADMIN`, `MAINTAINER`) |
+| `instance_get_automations` | List all automation flows with their IDs and active status |
+
+---
+
+## Contacts and CRM
+
+| Tool Name | What It Does |
+| :--- | :--- |
+| `instance_list_contacts` | List and filter leads by status, tag, qualification score, and date range |
+| `instance_find_contact` | Look up a contact by Instagram username, email, or phone |
+| `instance_get_contact` | Retrieve the full CRM profile for a single lead by ID |
+| `instance_create_contact` | Create or sync a unified contact record |
+| `instance_update_contact` | Update a contact's name, email, phone, status, or tags |
+| `instance_update_contact_status` | Move a contact to a different pipeline deal stage |
+| `instance_add_tags` | Add tags to an existing lead |
+| `instance_remove_tag` | Remove a specific tag from a contact |
+| `instance_assign_contact` | Assign or unassign a lead to a teammate |
+| `instance_get_contact_messages` | Read Instagram DM message history for a contact |
+| `instance_get_contact_executions` | See which automation flows were triggered for a contact |
+
+---
+
+## Sales Chat and Conversations
+
+| Tool Name | What It Does |
+| :--- | :--- |
+| `instance_list_conversations` | List DM conversations with AI state, funnel stage, and last message |
+| `instance_get_conversation_messages` | Read DM messages inside a conversation |
+| `instance_toggle_conversation_ai` | Turn the AI Sales Agent ON or OFF for a conversation |
+| `instance_add_conversation_note` | Add an internal team Whisper Note to a conversation |
+| `instance_close_deal` | Mark a conversation's deal as Closed Won |
+| `instance_send_message` | Send an Instagram DM to a contact (enforces Meta's 24-hour window) |
+
+---
+
+## Automations
+
+| Tool Name | What It Does |
+| :--- | :--- |
+| `instance_trigger_automation` | Trigger an automation funnel for a contact by ID or username |
+| `instance_get_automation_executions` | List recent execution runs for a specific automation |
+| `instance_update_automation` | Pause, resume, or rename an automation flow |
+
+---
+
+## Audience Lists
+
+| Tool Name | What It Does |
+| :--- | :--- |
+| `instance_get_audience_lists` | List all audience segmentation groups with contact counts |
+| `instance_create_audience_list` | Create a new audience segmentation list |
+| `instance_query_audience_contacts` | Query contacts in an audience list by channel (`email`, `phone`, `both`) and score |
+| `instance_assign_to_audience_list` | Bulk assign contact IDs into an audience list |
+| `instance_delete_audience_list` | Delete an audience list by ID |
+
+---
+
+## Bio Links
+
+| Tool Name | What It Does |
+| :--- | :--- |
+| `instance_get_bio_page` | Get Bio Link page settings, links, products, and FAQs |
+| `instance_update_bio_page` | Update Bio Link display name, bio, location, or publish state |
+| `instance_list_bio_links` | List all custom link buttons on your Bio Link page |
+| `instance_add_bio_link` | Add a new link button to your Bio Link page |
+| `instance_delete_bio_link` | Remove a link from your Bio Link page |
+| `instance_list_bio_products` | List all product cards on your Bio Link page |
+| `instance_list_bio_leads` | List leads captured through your Bio Link form |
+| `instance_get_bio_analytics` | Get Bio Link impressions, clicks, and conversion counts |
+
+---
+
+## Posting and Instagram
+
+| Tool Name | What It Does |
+| :--- | :--- |
+| `instance_list_scheduled_posts` | View upcoming, published, and failed scheduled Instagram posts |
+| `instance_schedule_post` | Schedule a Photo, Reel, Carousel, or Story with media URLs and publish time |
+| `instance_cancel_scheduled_post` | Cancel an upcoming scheduled post by ID |
+| `instance_get_instagram_media` | List recent Instagram posts and Reels on your connected account |
+| `instance_get_story_mentions` | List people who mentioned your account in their Story |
+| `instance_get_icebreakers` | Get current Instagram DM icebreaker buttons |
+| `instance_update_icebreakers` | Update Instagram DM icebreaker buttons |
+
+---
+
+## Analytics and Webhooks
+
+| Tool Name | What It Does |
+| :--- | :--- |
+| `instance_get_analytics_overview` | Get workspace overview metrics (leads, DMs, conversions) |
+| `instance_get_analytics_funnel` | Get sales funnel stage counts for the last N days |
+| `instance_list_webhooks` | List all registered outbound webhook endpoints |
+| `instance_create_webhook` | Register a new webhook URL to receive real-time events |
+| `instance_test_webhook` | Send a test ping to a registered webhook endpoint |
+| `instance_delete_webhook` | Delete a registered webhook endpoint |

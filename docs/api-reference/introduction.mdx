@@ -1,0 +1,72 @@
+---
+title: "API Introduction"
+description: "Authenticate with the Instance REST API (/api/v1), inspect standard JSON response envelopes, and understand rate limits."
+---
+
+Instance provides a programmatic REST API so you can connect external tools (such as Make, Zapier, n8n, or your own backend services) to query leads, manage tags, update deal stages, schedule posts, and trigger Instagram automations.
+
+Every endpoint in the sidebar comes with live `cURL`, JavaScript, and Python examples plus an interactive **"Try It"** playground.
+
+---
+
+## 1. Base URL
+
+- **Production / Cloud**: `https://api.yourdomain.com/api/v1`
+- **Local Self-Hosted**: `http://localhost:4000/api/v1`
+
+---
+
+## 2. Authentication
+
+Generate an API key directly inside your dashboard:
+
+1. Navigate to **Dashboard -> Settings -> API Keys**.
+2. Click **Create New Key** and enter a descriptive label.
+3. Copy your generated key (`inst_live_...`). Store it safely, as it is only displayed once.
+
+Pass your key in the `X-API-Key` header (or `Authorization: Bearer`) on every request:
+
+```bash
+curl -X GET "http://localhost:4000/api/v1/workspace/info" \
+  -H "X-API-Key: inst_live_your_api_key_here"
+```
+
+---
+
+## 3. Response Envelopes
+
+All REST API endpoints return a standard JSON envelope with either a `success` or `error` status so your integrations can handle responses predictably.
+
+### Success Response Envelope
+```json
+{
+  "status": "success",
+  "data": {
+    "id": "cuid_123",
+    "ig_username": "sarah_coach",
+    "name": "Sarah Jenkins",
+    "email": "sarah@example.com",
+    "phone": "+14155552671",
+    "followers_count": 14200,
+    "qualification_score": 88,
+    "is_qualified": true,
+    "status": "Qualified",
+    "tags": ["VIP", "High Budget"]
+  }
+}
+```
+
+### Error Response Envelope
+```json
+{
+  "status": "error",
+  "message": "Contact not found in this workspace",
+  "code": 404
+}
+```
+
+---
+
+## 4. Rate Limits
+
+Public API endpoints are rate-limited to **60 requests per minute** per workspace API key. If your integration exceeds this threshold, the API returns HTTP `429 Too Many Requests`.

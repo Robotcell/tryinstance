@@ -1,0 +1,89 @@
+---
+title: "AI Sales Chat"
+description: "Manage live Instagram DM conversations, 7-day human agent replies, internal Whisper Notes, canned shortcuts, AI Co-Pilot suggestions, Lead Details, and global AI closing rules."
+---
+
+AI Sales Chat turns your Instagram inbox into a collaborative closing room. Autonomous AI handles incoming DMs 24/7 in your brand voice, while your human sales reps can step in at any moment with full context, private team notes, canned shortcuts, and one-click deal closing.
+
+It works in two parts: the **Live Sales Chat Inbox** (**Dashboard -> Sales Chat**) where conversations happen, and the **Global AI Sales Prompt Hub** (**Dashboard -> Settings -> Sales Prompt**) where you train the AI.
+
+---
+
+## 1. Live Sales Chat Inbox (`Dashboard -> Sales Chat`)
+
+Monitor every active Instagram conversation in real time without refreshing the page:
+
+- **Real-Time Live Stream**: Conversations update automatically via a live event stream (`Live` / `Connecting` status indicator), backed by 15-second fallback polling and infinite scroll as you browse older threads.
+- **Archive and Meta Sync**: Switch between active and archived conversations, or click **Sync** to pull recent threads directly from Meta.
+- **Bulk Actions**: Enable multi-select mode to assign, archive, or unarchive multiple conversations at once.
+- **Fast Search and Filtering**:
+  - Search by contact name or `@username`.
+  - Filter by custody: **All**, **AI Active**, or **Human**.
+  - Filter by assignment: **All**, **Mine**, **Unassigned**, or pick a specific sales rep.
+  - Filter by **Stage**, **Tag**, or sort by **Recent**, **Follow-up**, or **Oldest**.
+
+---
+
+## 2. Replying, AI Co-Pilot, and the 7-Day Human Window
+
+When you open a conversation, you have full control over whether AI or a human handles the lead:
+
+- **AI Active / AI Off Toggle**: Pause AI with one click whenever a human rep wants to take over, or turn AI back on when you are done.
+- **Assign to Teammate**: Assign the conversation to yourself (**Assign to Me**), hand it to another team member, or unassign it.
+- **AI Co-Pilot (Suggest Reply)**: When AI is paused, click **Suggest Reply** to generate three ready-to-send suggestions tailored to the conversation (**Quick Reply**, **Discovery Question**, and **Closing CTA**).
+- **Rich Message Feed**: View inbound and outbound text messages, Instagram Reel shares, audio voice notes, images, attachment links, seen receipts, and system audit events in one clean timeline.
+
+### 7-Day Human Reply Agent (`HUMAN_AGENT` Tag)
+Meta normally limits automated DMs to 24 hours after a user's last message, but gives human sales reps up to 7 days. Sales Chat tracks this automatically and displays a live badge on every thread:
+
+| Time Since Lead's Last Message | Status Badge | What Happens |
+| :--- | :--- | :--- |
+| **Within 24 hours** | `24h Window Active` | Standard messaging is open for both AI and human replies. |
+| **24 hours to 7 days (168h)** | `7-Day Human Tag Active` | Your team can still reply manually. Instance automatically attaches Meta's `HUMAN_AGENT` tag to keep the message compliant. |
+| **Over 7 days** | `7-Day Window Closed` | Outbound DM sending is disabled to protect your account. You can still leave internal Whisper Notes for your team. |
+
+---
+
+## 3. Composer: Whisper Notes, Shortcuts, and Master Assets
+
+The message composer is built for speed so reps do not have to copy-paste links or retype common answers:
+
+- **Instagram DM vs Whisper Note**: Switch the composer to **Whisper Note** to leave an amber private note inside the thread. Leads never see Whisper Notes on Instagram, but your team and the AI Co-Pilot read them as instructions (for example, *"Offer 10% off if they ask about annual billing"*).
+- **Canned Message Shortcuts (`/commands`)**: Type `/` in the composer to open your saved shortcuts menu, navigate with your arrow keys, and press `Enter` or `Tab` to insert full templates in one second. Configure shortcuts under **Dashboard -> Settings -> Pipeline**.
+- **1-Click Master Asset Launcher**: Click **Assets** to browse your **Payment Links**, **Calendars**, **Proof / Case Studies**, and **Documents**, and drop them straight into your reply.
+- **Media Attachments**: Send images and media attachments directly alongside your text replies.
+
+---
+
+## 4. Lead Details Drawer and Closing Deals
+
+Every conversation includes a right-hand **Lead Details** drawer so your team never has to leave the chat to update the CRM:
+
+- **Profile and Origin**: View follower count, account type, assigned rep, origin automation, and audience list.
+- **Deal Milestones Stepper**: Move the lead through your pipeline stages or click **Won** to close the deal.
+- **Close Deal as Won**: Opens a modal where you enter the **Deal Value ($ USD)** and optional closing notes. Recording the deal updates your revenue analytics immediately.
+- **Follow-Up Schedule**: See upcoming automated AI follow-ups (configured in **Sales Prompt** or an **AI Agent** node) and click **Send Now** or **Cancel** at any time.
+- **AI Summary and Discovery**: Inspect the lead's AI qualification summary, key scoring factors, extracted pain points, budget, timeline, bio, website, and captured emails or phone numbers.
+- **Tags, Notes, and AI Self-Reflection**: Add or remove tags, write team notes, or click **AI Self-Reflection** to have AI analyze the thread and summarize what happened.
+- **Objection Counters and FAQ**: Search your saved objection rebuttals and insert them into the composer with one click.
+
+---
+
+## 5. Global AI Sales Prompt Hub (`Dashboard -> Settings -> Sales Prompt`)
+
+Configure how your AI Sales Agent sells across your workspace using five dedicated tabs:
+
+1. **Prompt and Voice**: Write your master sales prompt or load an industry template. Choose which Instagram profile fields AI can see (username, full name, bio, website, followers, account type), set up automated follow-up steps (up to 23.83 hours to stay inside Meta's 24-hour window), configure your safety message cap (default 20 messages per thread), choose whether to capture emails, phones, or both, and pick a target Audience List and Email Provider.
+2. **Master Asset Library**: Upload or link your approved videos, images, voice notes, testimonials, booking calendars, checkout links, and custom assets.
+3. **Exit and VIP Escalation**: Define negative exit keywords (such as *"stop"* or *"not interested"*) to automatically send a polite goodbye, pause AI, cancel pending follow-ups, and update the lead's CRM stage. Define VIP escalation keywords to pause AI, send a handoff bridge message, and alert your team.
+4. **Objection Playbook**: Build a searchable library of common buyer objections (pricing, timing, trust, authority) paired with counter-prompts and asset links.
+5. **Sandbox Simulator**: Chat with your AI configuration before going live and inspect live telemetry showing detected intent, deployed links, and which playbook rule matched.
+
+---
+
+## 6. Team Permissions, Maintainers, and AI Guardrails
+
+Keep your sales floor organized and your brand safe:
+
+- **Maintainer Strict Mode**: Under **Dashboard -> Settings -> Team Roles**, enable **Restrict Maintainers to only their assigned & unassigned chats** so sales reps only see their own leads and unassigned inbox threads, while Admins and Owners see everything. Read-only **Viewers** can inspect threads without sending messages.
+- **Link Safety and Guardrails**: Instance enforces built-in system and human-voice guardrails on AI replies and restricts outbound links so the AI can only share URLs approved in your Master Asset Library.

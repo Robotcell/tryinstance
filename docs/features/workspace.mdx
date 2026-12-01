@@ -1,0 +1,70 @@
+---
+title: "Workspace"
+description: "Manage multi-workspace switching, Account Profile, 8-language i18n, Team Roles, Pipeline & Canned Shortcuts, AI Connectors, Email Connectors, Instagram Icebreakers, API Keys, and Webhooks."
+---
+
+**Settings & Workspace** (**Dashboard -> Settings**) is the control center for your company profile, connected Instagram accounts, team permissions, AI models, email integrations, Instagram Icebreakers, API keys, and webhooks. If you manage multiple brands, you can switch between workspaces cleanly from the workspace switcher.
+
+---
+
+## 1. Account Profile and Language (i18n)
+
+Under **Dashboard -> Settings -> Account Profile**:
+
+- **Company Profile**: Update your **Company Name**, **Owner Name**, **Owner Role**, **Website URL**, and **Company Email**.
+- **Connected Instagram Business Accounts**: Connect or reconnect your Instagram Professional account via official Meta Graph API OAuth.
+- **Interface Language**: Choose your preferred dashboard language from **8 supported languages** (`en`, `pt`, `es`, `hi`, `de`, `fr`, `id`, `tr`). Your selection is saved in the `NEXT_LOCALE` cookie while keeping clean URLs across the app.
+
+---
+
+## 2. Team Roles and Maintainer Strict Mode
+
+Under **Dashboard -> Settings -> Team Roles**:
+
+- **Invite Team Members**: Generate shareable invite links for **Viewer (Read-only)**, **Maintainer (CRM & Automations)**, or **Admin (Full Control)**.
+- **Manage Roles**: Change any teammate's role inline or remove members from the workspace (the Workspace Owner cannot be edited or removed).
+- **Maintainer Strict Mode**: Toggle **Restrict Maintainers to only their assigned & unassigned chats** so sales reps only see their own assigned leads and unassigned inbox threads.
+- **Permission Matrix**: Review exact capabilities across **Admin**, **Maintainer**, and **Viewer**.
+
+---
+
+## 3. Pipeline, Tags, and Canned Shortcuts
+
+Under **Dashboard -> Settings -> Pipeline**:
+
+- **Custom Pipeline Stages**: Add, reorder, or remove custom Kanban stages (alongside the locked `Follow-up Due` system stage).
+- **Lead Qualification Tags**: Create custom tags used by AI qualification and CRM filtering.
+- **Canned Message Shortcuts (`/commands`)**: Save `/command` triggers with a label and message template so reps can insert full replies in one keystroke inside [AI Sales Chat](/features/sales-chat).
+
+---
+
+## 4. AI Connectors (Bring Your Own AI, Failover, and Cost Telemetry)
+
+Under **Dashboard -> Settings -> AI Connectors**, manage your LLMs across three tabs:
+
+1. **AI Providers**: Connect **9 built-in providers** (**Groq**, **OpenAI**, **Anthropic**, **xAI**, **DeepSeek**, **Gemini**, **OpenRouter**, **Mistral**, **Perplexity**), enter any custom model ID, or click **Add Custom Provider** for any OpenAI-compatible API or local Ollama gateway. Fetch live models, set fallback tiers (`1`, `2`, `3+`), verify your connection, and test prompts in the inline **Playground**.
+2. **Failover and Handoff**: Set your ordered failover chain, configure the **Circuit Breaker Timeout** (`4` to `15s`, default `8s`), and define an emergency human handoff bridge message and CRM stage/tag if all providers are unavailable.
+3. **Cost and Telemetry**: Monitor **Inbound Tokens**, **Outbound Tokens**, **Estimated Spend**, **Average Speed (ms)**, and per-provider reliability (with on-demand **Refresh Stats**).
+
+---
+
+## 5. Email Connectors
+
+Under **Dashboard -> Settings -> Email Connectors**, connect **Klaviyo**, **Mailchimp**, **Kit**, **Flodesk**, or **ActiveCampaign**. See [Email Marketing](/features/email) for setup and sync details.
+
+---
+
+## 6. Instagram Icebreakers
+
+Under **Dashboard -> Settings -> Icebreakers**, capture interest the moment a user opens a DM thread with your account for the first time:
+
+- **Up to 4 Icebreaker Prompts**: Configure up to 4 conversation starter questions (Meta platform maximum, `80` characters max per question) and reorder them up or down.
+- **Automation Linkage**: Map any Icebreaker button directly to an automation flow so tapping it starts your funnel immediately.
+- **Live Mobile Preview and Meta Sync**: Test your buttons in the interactive DM preview simulator and click **Save & Publish** to sync directly to your Instagram profile (`Meta Profile Synced`).
+
+---
+
+## 7. API Keys and Outbound Webhooks
+
+- **API Keys (`Dashboard -> Settings -> API Keys`)**: Create `inst_live_...` keys (displayed once on creation), track last-used timestamps, revoke keys, and copy `cURL`, `JavaScript`, `Python`, or `MCP` snippets.
+- **Webhooks (`Dashboard -> Settings -> Webhooks`)**: Register HTTPS endpoints with a one-time `HMAC-SHA256` signing secret, send a **Test Ping**, and subscribe to 8 real-time events (`contact.info_captured`, `message.received`, `lead.qualified`, `post.scheduled`, `post.published`, `automation.triggered`, `conversation.assigned`, `bio_link.lead_captured`).

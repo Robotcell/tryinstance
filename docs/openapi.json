@@ -1,0 +1,726 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Instance Public API",
+    "version": "1.0.0",
+    "description": "Programmatic REST API for Instance CRM, Sales Chat, Automations, Audience Lists, Bio Links, Scheduled Posts, Analytics, and Webhooks."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:4000",
+      "description": "Local Self-Hosted Development"
+    },
+    {
+      "url": "https://api.yourdomain.com",
+      "description": "Production Instance API"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Workspace API key generated in Dashboard -> Settings -> API Keys (inst_live_...)"
+      }
+    },
+    "schemas": {
+      "SuccessEnvelope": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "example": "success" },
+          "data": { "type": "object" }
+        }
+      },
+      "ErrorEnvelope": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "example": "error" },
+          "message": { "type": "string", "example": "Resource not found" },
+          "code": { "type": "integer", "example": 404 }
+        }
+      }
+    }
+  },
+  "tags": [
+    { "name": "Workspace", "description": "Workspace info, tags, pipelines, and automations list" },
+    { "name": "Contacts", "description": "CRM leads, tags, stages, assignments, and history" },
+    { "name": "Conversations", "description": "Sales Chat threads, AI toggle, Whisper Notes, and deal closing" },
+    { "name": "Messages", "description": "Send outbound Instagram DMs" },
+    { "name": "Automations", "description": "Trigger, update, and inspect automation executions" },
+    { "name": "Audience Lists", "description": "Segmented email/phone contact lists" },
+    { "name": "Bio Links", "description": "Bio Link page settings, links, products, leads, and analytics" },
+    { "name": "Posts", "description": "Schedule and manage Instagram Photos, Reels, Carousels, and Stories" },
+    { "name": "Instagram", "description": "Media, Story mentions, and DM Icebreakers" },
+    { "name": "Analytics", "description": "Workspace overview and sales funnel metrics" },
+    { "name": "Webhooks", "description": "Manage outbound HMAC-SHA256 webhooks" }
+  ],
+  "paths": {
+    "/api/v1/workspace/info": {
+      "get": {
+        "tags": ["Workspace"],
+        "summary": "Get workspace info",
+        "description": "Returns workspace metadata and connected Instagram account details.",
+        "responses": { "200": { "description": "Workspace metadata" } }
+      }
+    },
+    "/api/v1/tags": {
+      "get": {
+        "tags": ["Workspace"],
+        "summary": "List workspace tags",
+        "responses": { "200": { "description": "List of company tags" } }
+      },
+      "post": {
+        "tags": ["Workspace"],
+        "summary": "Create workspace tag",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name"],
+                "properties": { "name": { "type": "string", "example": "VIP" } }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Created tag" } }
+      }
+    },
+    "/api/v1/tags/{name}": {
+      "delete": {
+        "tags": ["Workspace"],
+        "summary": "Delete workspace tag",
+        "parameters": [
+          { "name": "name", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Tag deleted" } }
+      }
+    },
+    "/api/v1/pipelines": {
+      "get": {
+        "tags": ["Workspace"],
+        "summary": "List pipeline stages",
+        "responses": { "200": { "description": "Configured CRM deal stages" } }
+      }
+    },
+    "/api/v1/automations": {
+      "get": {
+        "tags": ["Workspace"],
+        "summary": "List automations",
+        "responses": { "200": { "description": "List of workspace automations" } }
+      }
+    },
+    "/api/v1/contacts": {
+      "get": {
+        "tags": ["Contacts"],
+        "summary": "List contacts",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer", "default": 1 } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 25 } },
+          { "name": "search", "in": "query", "schema": { "type": "string" } },
+          { "name": "status", "in": "query", "schema": { "type": "string" } },
+          { "name": "tag", "in": "query", "schema": { "type": "string" } },
+          { "name": "qualified", "in": "query", "schema": { "type": "string" } },
+          { "name": "minScore", "in": "query", "schema": { "type": "number" } },
+          { "name": "maxScore", "in": "query", "schema": { "type": "number" } },
+          { "name": "sortBy", "in": "query", "schema": { "type": "string", "enum": ["newest", "oldest", "score_desc", "updated"] } }
+        ],
+        "responses": { "200": { "description": "Paginated contacts" } }
+      },
+      "post": {
+        "tags": ["Contacts"],
+        "summary": "Create or sync contact",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": { "type": "string", "example": "sarah_coach" },
+                  "name": { "type": "string", "example": "Sarah Jenkins" },
+                  "email": { "type": "string", "example": "sarah@example.com" },
+                  "phone": { "type": "string", "example": "+14155552671" },
+                  "status": { "type": "string", "example": "Qualified" },
+                  "tags": { "type": "array", "items": { "type": "string" } }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Contact created or synced" } }
+      }
+    },
+    "/api/v1/contacts/find": {
+      "get": {
+        "tags": ["Contacts"],
+        "summary": "Find contact",
+        "parameters": [
+          { "name": "username", "in": "query", "schema": { "type": "string" } },
+          { "name": "email", "in": "query", "schema": { "type": "string" } },
+          { "name": "phone", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Matched contact" } }
+      }
+    },
+    "/api/v1/contacts/team": {
+      "get": {
+        "tags": ["Contacts"],
+        "summary": "List assignable team members",
+        "responses": { "200": { "description": "Team members" } }
+      }
+    },
+    "/api/v1/contacts/{id}": {
+      "get": {
+        "tags": ["Contacts"],
+        "summary": "Get contact by ID",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Contact profile" } }
+      },
+      "patch": {
+        "tags": ["Contacts"],
+        "summary": "Update contact",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "email": { "type": "string" },
+                  "phone": { "type": "string" },
+                  "status": { "type": "string" },
+                  "tags": { "type": "array", "items": { "type": "string" } }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Updated contact" } }
+      }
+    },
+    "/api/v1/contacts/{id}/tags": {
+      "post": {
+        "tags": ["Contacts"],
+        "summary": "Add tags to contact",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["tags"],
+                "properties": { "tags": { "type": "array", "items": { "type": "string" }, "example": ["VIP", "Hot Lead"] } }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Tags added" } }
+      }
+    },
+    "/api/v1/contacts/{id}/tags/{name}": {
+      "delete": {
+        "tags": ["Contacts"],
+        "summary": "Remove tag from contact",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "name", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Tag removed" } }
+      }
+    },
+    "/api/v1/contacts/{id}/status": {
+      "post": {
+        "tags": ["Contacts"],
+        "summary": "Update contact pipeline status",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["status"],
+                "properties": { "status": { "type": "string", "example": "Qualified" } }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Status updated" } }
+      }
+    },
+    "/api/v1/contacts/{id}/assign": {
+      "post": {
+        "tags": ["Contacts"],
+        "summary": "Assign contact to teammate",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": { "assignedToUserId": { "type": ["string", "null"] } }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Assignment updated" } }
+      }
+    },
+    "/api/v1/contacts/{id}/messages": {
+      "get": {
+        "tags": ["Contacts"],
+        "summary": "Get contact DM history",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "DM messages" } }
+      }
+    },
+    "/api/v1/contacts/{id}/executions": {
+      "get": {
+        "tags": ["Contacts"],
+        "summary": "Get contact automation runs",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Automation executions" } }
+      }
+    },
+    "/api/v1/conversations": {
+      "get": {
+        "tags": ["Conversations"],
+        "summary": "List Sales Chat conversations",
+        "responses": { "200": { "description": "Conversations list" } }
+      }
+    },
+    "/api/v1/conversations/{id}/messages": {
+      "get": {
+        "tags": ["Conversations"],
+        "summary": "Get conversation messages",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Conversation messages" } }
+      }
+    },
+    "/api/v1/conversations/{id}/toggle-ai": {
+      "post": {
+        "tags": ["Conversations"],
+        "summary": "Toggle AI Sales Agent",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": { "isAiActive": { "type": "boolean", "example": false } }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "AI state updated" } }
+      }
+    },
+    "/api/v1/conversations/{id}/notes": {
+      "post": {
+        "tags": ["Conversations"],
+        "summary": "Add internal Whisper Note",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["content"],
+                "properties": { "content": { "type": "string", "example": "Offer 10% annual discount if they ask." } }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Whisper note saved" } }
+      }
+    },
+    "/api/v1/conversations/{id}/close-deal": {
+      "post": {
+        "tags": ["Conversations"],
+        "summary": "Close deal as Won",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "dealValue": { "type": "number", "example": 1500 },
+                  "notes": { "type": "string", "example": "Annual coaching package" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Deal closed as Won" } }
+      }
+    },
+    "/api/v1/messages/send": {
+      "post": {
+        "tags": ["Messages"],
+        "summary": "Send Instagram DM",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["contactId", "text"],
+                "properties": {
+                  "contactId": { "type": "string" },
+                  "text": { "type": "string" },
+                  "mediaUrl": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Message queued/sent" } }
+      }
+    },
+    "/api/v1/automations/{id}/trigger": {
+      "post": {
+        "tags": ["Automations"],
+        "summary": "Trigger automation flow",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "contactId": { "type": "string" },
+                  "username": { "type": "string" },
+                  "variables": { "type": "object" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Automation triggered" } }
+      }
+    },
+    "/api/v1/automations/{id}/executions": {
+      "get": {
+        "tags": ["Automations"],
+        "summary": "List automation executions",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Execution history" } }
+      }
+    },
+    "/api/v1/automations/{id}": {
+      "patch": {
+        "tags": ["Automations"],
+        "summary": "Update automation status or name",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "status": { "type": "string", "enum": ["LIVE", "PAUSED", "DRAFT"] }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Automation updated" } }
+      }
+    },
+    "/api/v1/audience-lists": {
+      "get": {
+        "tags": ["Audience Lists"],
+        "summary": "List audience lists",
+        "responses": { "200": { "description": "Audience lists with contact counts" } }
+      },
+      "post": {
+        "tags": ["Audience Lists"],
+        "summary": "Create audience list",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name"],
+                "properties": {
+                  "name": { "type": "string" },
+                  "description": { "type": "string" },
+                  "color": { "type": "string", "example": "#2563EB" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Audience list created" } }
+      }
+    },
+    "/api/v1/audience-lists/{id}/contacts": {
+      "get": {
+        "tags": ["Audience Lists"],
+        "summary": "Query contacts in audience list",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "channelFilter", "in": "query", "schema": { "type": "string", "enum": ["all", "email", "phone", "both"] } },
+          { "name": "search", "in": "query", "schema": { "type": "string" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "default": 1 } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 25 } }
+        ],
+        "responses": { "200": { "description": "Filtered audience contacts" } }
+      }
+    },
+    "/api/v1/audience-lists/{id}/assign": {
+      "post": {
+        "tags": ["Audience Lists"],
+        "summary": "Bulk assign contacts to list",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["contactIds"],
+                "properties": { "contactIds": { "type": "array", "items": { "type": "string" } } }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Contacts assigned" } }
+      }
+    },
+    "/api/v1/audience-lists/{id}": {
+      "delete": {
+        "tags": ["Audience Lists"],
+        "summary": "Delete audience list",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "List deleted" } }
+      }
+    },
+    "/api/v1/bio-links": {
+      "get": {
+        "tags": ["Bio Links"],
+        "summary": "Get Bio Link page",
+        "responses": { "200": { "description": "Bio Link page config" } }
+      },
+      "patch": {
+        "tags": ["Bio Links"],
+        "summary": "Update Bio Link page",
+        "responses": { "200": { "description": "Updated Bio Link page" } }
+      }
+    },
+    "/api/v1/bio-links/links": {
+      "get": {
+        "tags": ["Bio Links"],
+        "summary": "List Bio Link buttons",
+        "responses": { "200": { "description": "Custom links" } }
+      },
+      "post": {
+        "tags": ["Bio Links"],
+        "summary": "Add Bio Link button",
+        "responses": { "201": { "description": "Link added" } }
+      }
+    },
+    "/api/v1/bio-links/links/{linkId}": {
+      "delete": {
+        "tags": ["Bio Links"],
+        "summary": "Delete Bio Link button",
+        "parameters": [
+          { "name": "linkId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Link removed" } }
+      }
+    },
+    "/api/v1/bio-links/products": {
+      "get": {
+        "tags": ["Bio Links"],
+        "summary": "List Bio Link products",
+        "responses": { "200": { "description": "Products list" } }
+      }
+    },
+    "/api/v1/bio-links/leads": {
+      "get": {
+        "tags": ["Bio Links"],
+        "summary": "List Bio Link captured leads",
+        "responses": { "200": { "description": "Captured leads" } }
+      }
+    },
+    "/api/v1/bio-links/analytics": {
+      "get": {
+        "tags": ["Bio Links"],
+        "summary": "Get Bio Link analytics",
+        "responses": { "200": { "description": "Impressions, clicks, conversions" } }
+      }
+    },
+    "/api/v1/posts": {
+      "get": {
+        "tags": ["Posts"],
+        "summary": "List scheduled posts",
+        "parameters": [
+          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["SCHEDULED", "PUBLISHED", "FAILED", "ALL"] } },
+          { "name": "startDate", "in": "query", "schema": { "type": "string" } },
+          { "name": "endDate", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Scheduled posts" } }
+      }
+    },
+    "/api/v1/posts/schedule": {
+      "post": {
+        "tags": ["Posts"],
+        "summary": "Schedule Instagram post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["mediaUrls", "caption", "scheduledAt"],
+                "properties": {
+                  "mediaUrls": { "type": "array", "items": { "type": "string" } },
+                  "caption": { "type": "string" },
+                  "scheduledAt": { "type": "string", "format": "date-time" },
+                  "mediaType": { "type": "string", "enum": ["IMAGE", "REEL", "CAROUSEL", "STORY"], "default": "IMAGE" },
+                  "accountId": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Post scheduled" } }
+      }
+    },
+    "/api/v1/posts/{id}": {
+      "delete": {
+        "tags": ["Posts"],
+        "summary": "Cancel scheduled post",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Scheduled post cancelled" } }
+      }
+    },
+    "/api/v1/instagram/media": {
+      "get": {
+        "tags": ["Instagram"],
+        "summary": "List recent Instagram media",
+        "responses": { "200": { "description": "Posts and Reels" } }
+      }
+    },
+    "/api/v1/instagram/story-mentions": {
+      "get": {
+        "tags": ["Instagram"],
+        "summary": "List Story mentions",
+        "responses": { "200": { "description": "Story mentions" } }
+      }
+    },
+    "/api/v1/instagram/icebreakers": {
+      "get": {
+        "tags": ["Instagram"],
+        "summary": "Get DM icebreakers",
+        "responses": { "200": { "description": "Current icebreakers" } }
+      },
+      "post": {
+        "tags": ["Instagram"],
+        "summary": "Update DM icebreakers",
+        "responses": { "200": { "description": "Icebreakers updated" } }
+      }
+    },
+    "/api/v1/analytics/overview": {
+      "get": {
+        "tags": ["Analytics"],
+        "summary": "Get analytics overview",
+        "responses": { "200": { "description": "Workspace overview metrics" } }
+      }
+    },
+    "/api/v1/analytics/funnel": {
+      "get": {
+        "tags": ["Analytics"],
+        "summary": "Get sales funnel counts",
+        "responses": { "200": { "description": "Funnel stage distribution" } }
+      }
+    },
+    "/api/v1/webhooks": {
+      "get": {
+        "tags": ["Webhooks"],
+        "summary": "List outbound webhooks",
+        "responses": { "200": { "description": "Registered webhooks" } }
+      },
+      "post": {
+        "tags": ["Webhooks"],
+        "summary": "Create outbound webhook",
+        "responses": { "201": { "description": "Webhook created with signing secret" } }
+      }
+    },
+    "/api/v1/webhooks/{id}/test": {
+      "post": {
+        "tags": ["Webhooks"],
+        "summary": "Send test webhook ping",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Test ping dispatched" } }
+      }
+    },
+    "/api/v1/webhooks/{id}": {
+      "delete": {
+        "tags": ["Webhooks"],
+        "summary": "Delete outbound webhook",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Webhook deleted" } }
+      }
+    }
+  }
+}

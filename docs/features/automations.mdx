@@ -1,0 +1,92 @@
+---
+title: "Automations"
+description: "Build visual Instagram DM, Comment, Live, and Story funnels with AI Agents, Profile Scoring, Follower Gates, Fuzzy Matching, Spam Shield, Live Preview, Runtime Logs, and Funnel Analytics."
+---
+
+Automations (**Dashboard -> Automations**) let you build complete, multi-step Instagram sales funnels on a visual drag-and-drop canvas powered by React Flow. Whether you want to reply to post comments, qualify leads with AI, verify followers before sending a freebie, or run an autonomous sales agent, every workflow lives here.
+
+---
+
+## 1. Folders, Templates, and Build with AI
+
+Organize dozens of campaigns cleanly without losing track of what is running:
+
+- **Folder Organization**: Group automations into folders, create or duplicate flows in one click, and view aggregate run stats across your workspace.
+- **Pre-Made Templates**: Click **New automation** to browse ready-to-launch templates filtered by goal (**Grow**, **Engage**, **Drive**, **Convert**, **Qualify**) or trigger type.
+- **Build with AI**: Describe the funnel you want in plain English and let Instance generate the starting nodes and connections on the canvas for you.
+- **Editor Controls**: Rename flows inline, toggle between **Draft**, **Live**, and **Paused**, use Undo/Redo (`Ctrl+Z` / `Ctrl+Y`), switch between **Flow Canvas** and **Analytics & Funnel**, open the **Preview** simulator, or **Import Flow** from another automation in your workspace.
+
+---
+
+## 2. Triggers: How Flows Start
+
+Every automation begins with one of these triggers:
+
+- **DM Received**: Fire on **Any Inbound DM** or **Keyword Match DM** using comma-separated keywords (e.g., `PRICE`, `INFO`, `DEMO`), with optional typo tolerance and audience filtering (**Everyone**, **First-Time Leads Only**, or **Returning Contacts Only**).
+- **Post and Reel Comments**: Convert public comments on feed posts or Reels into private DMs. Scope to **Any Post/Reel**, **Post Only**, **Reel Only**, or pick a specific **Live or Scheduled** post. When you select a scheduled post, Instance marks it as **Auto-links on publish** so your funnel activates the moment the post goes live. See [Posting](/features/posting).
+- **Instagram Live Comments**: Listen to real-time comments during your Instagram Live broadcasts with keyword matching, auto-like, and spam protection.
+- **Story Interactions**:
+  - **Story Mention**: Detect when someone tags your account in their Story. Route high-follower VIP creators down a special path, generate a **12-hour urgent coupon code** (`{promo_code}`), and archive the mention in your CRM.
+  - **Story Reply**: Respond automatically when someone replies with text to any Story or a specific Story.
+  - **Story Reaction**: Acknowledge quick emoji taps (such as fire, heart, or clapping hands) with a conversation starter.
+- **Icebreakers and API**: Link any of your up to 4 Instagram DM Icebreaker FAQ buttons directly to an automation under **Dashboard -> Settings -> Icebreakers**, or trigger flows programmatically via the REST API and MCP server.
+
+---
+
+## 3. Messaging, Carousels, Delays, and Lead Capture
+
+Build natural, interactive DM experiences that do not feel robotic:
+
+- **Standard Messages and Rich Media**: Send text messages, audio voice notes (`.mp3`, `.wav`, `.m4a` up to 50MB), PDFs, and images.
+- **Interactive Carousels**: Build swipeable carousels with **1 to 10 visual cards**, each with an image, title, subtitle, and up to **3 Reply or Link buttons**.
+- **Inline Buttons and Quick Replies**: Add up to **3 Inline Buttons** (`Reply` or `Link` URL, with optional branch wires on the canvas) or up to **13 Quick Reply pills** floating above the user's keyboard.
+- **Dynamic Variables**: Personalize every message with `{name}`, `{username}`, `{comment}`, `{promo_code}`, and any custom variable captured earlier in the flow (such as `{{user_email}}` or `{{budget}}`).
+- **Message Variations (Anti-Spam)**: Add up to **10 unique variations** for any DM or public comment reply. Instance rotates through them automatically so Meta never flags repetitive copy-paste messaging.
+- **Delays and Wait for Reply**: Add natural delays from **3 seconds up to 23 hours**, pause to **Wait for their reply**, capture **Email Addresses** (with 1 to 5 automatic retry prompts) or **Phone Numbers**, save the reply into a variable, and route captured contacts straight into your connected [Email Provider](/features/email).
+- **Public Comment Auto-Replies and Auto-Like**: Reply publicly under triggering comments with rotational variations and automatically like the comment to boost post engagement.
+
+---
+
+## 4. AI Profile Scoring and Autonomous AI Agent
+
+Go beyond static keyword trees with two dedicated AI nodes:
+
+### Profile Scoring Node
+Evaluate every inbound lead automatically and split your funnel into **Qualified** and **Unqualified** branches:
+
+- **Qualification Threshold**: Drag the `0-100` slider (or pick presets like `50`, `60`, `75`, `80`) to set your bar for a qualified lead.
+- **7 Industry Templates and Lead Fit Radar**: Start with an industry template or write a custom prompt. Score leads across five dimensions: **Budget**, **Urgency**, **Authority**, **Business Fit**, and **Timeline**.
+- **Instant Deal-Breakers and Profanity Guard**: Define disqualifier keywords and enable basic or strict profanity/toxicity filtering.
+- **CRM Actions and Model Override**: Automatically apply CRM tags, update the lead's pipeline stage, and choose a specific AI provider/model for that node.
+
+### AI Agent Node
+Hand the conversation over to an autonomous AI Sales Agent configured right inside the flow across four tabs:
+
+1. **Setup**: Pick an industry template, write what the AI should sell in this specific funnel (up to 4,000 characters), set reply delay, attach rich media assets, configure follow-up sequences, set a safety message cap, and select your Email Provider routing or AI model override.
+2. **Exit and VIP**: Set negative exit keywords (with an automatic goodbye message) and VIP escalation keywords that hand the thread to a human rep.
+3. **Objections and FAQ**: Add funnel-specific objection answers and resource links.
+4. **Simulator**: Test the AI Agent node live and inspect detected intent, deployed links, latency, and routing telemetry.
+
+---
+
+## 5. Flow Control, Follower Gate, and Variables
+
+- **Condition Engine**: Build multi-group `AND` / `OR` rules checking **CRM Tags**, **Pipeline Stage**, **Message Text / Variables**, **Numeric Comparisons**, **True/False**, and **Instagram Follower Status**.
+- **Follower Status Verification Gate**: Check if the user follows your account before unlocking a link or discount code. If they do not follow yet, send a custom DM prompt with up to 3 buttons (such as a profile link button and an *"I followed! Check again"* reply button) that re-checks their follower status via the Meta Graph API.
+- **Set Variable and Auto-Assignment**: Save custom variables (e.g., `lead_status`, `quiz_score`, `budget`), apply CRM tags, update the pipeline stage, or **Auto-Assign** the lead round-robin across selected sales reps.
+- **Randomizer and Split**: Run A/B tests across **2 to 5 weighted paths** summing to `100%` (Randomizer), or execute **2 to 5 parallel branches** at once (Split).
+
+---
+
+## 6. Typo Tolerance (Fuzzy Match) and Spam Shield
+
+- **Typo Tolerance (Smart Match)**: Enable on DM, Comment, Live Comment, or Story Reply triggers with **Strict (1 typo)**, **Normal (Smart)**, or **Loose (2 typos)** sensitivity so leads who type *"prcing"* or *"ifo"* still enter your funnel. Includes a **Live Typo Simulator** to test your keywords.
+- **Negative Sentiment and Spam Shield**: Enable on Comment and Live Comment triggers to automatically **hide toxic comments**, **hide bot and promo spam** (Telegram, WhatsApp, crypto, phone numbers), and **skip sending automated promo DMs** to harmful accounts. Configure `strict`, `moderate`, or `loose` sensitivity, add custom blocked words, and test in the **Live Shield Simulator**.
+
+---
+
+## 7. Live Phone Simulator, Runtime Logs, and Funnel Analytics
+
+- **Mobile and Desktop Preview**: Test your entire flow before publishing inside an interactive iPhone Dynamic Island Instagram DM simulator. Toggle **`Follower: YES / NO`** to test Follower Gate branches and click **Restart Simulation** anytime.
+- **Runtime Execution History**: Inspect every run of your automation filtered by status (`Completed`, `Failed`, `Running`, `Pending`, `Cancelled`) or searched by username, name, or error. Expand any run to inspect step-by-step inputs, outputs, errors, and raw JSON.
+- **Analytics and Funnel View**: Switch to **Analytics & Funnel** in the editor header to see **Total Trigger Runs**, completion and failure rates, step-by-step drop-off, branch splits, closed deals, revenue, and per-step execution counts directly on your canvas.

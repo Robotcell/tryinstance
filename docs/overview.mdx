@@ -1,0 +1,46 @@
+---
+title: "Overview"
+description: "Instance is the open-source ManyChat alternative for AI sales agents: Instagram DM automation, shared inbox, and CRM you actually own."
+---
+
+# Welcome to Instance
+
+Instance turns every Instagram comment, Story mention, and DM into a real sales conversation. AI handles the replies, qualifies leads, and books calls while your team stays in control, all on your own server.
+
+Most automation platforms charge recurring monthly fees that go up as your audience grows ($15 to $1,000+ a month) and lock your flows, chat history, and leads behind a subscription. Instance gives you the entire automation engine, AI sales inbox, and CRM in software you own, with zero software subscription fees and no contact limits.
+
+---
+
+## Why Instance?
+
+| Feature | Closed SaaS (ManyChat, etc.) | Instance |
+| :--- | :--- | :--- |
+| **Monthly Software Cost** | Scales up as contacts increase ($15 to $1,000+/mo) | $0 (Self-hosted on your own server) |
+| **Contact Limits** | Tier pricing based on audience size | Unlimited contacts in your own database |
+| **AI Sales Agents** | Basic keyword trees or costly add-ons | Full AI sales agents with custom prompts, objection playbooks, booking, and payments |
+| **Data Privacy and Ownership** | Stored on third-party servers | 100% owned by you with encrypted API keys |
+| **Instagram Safety** | Hidden rate limits | Official Meta APIs, smart pacing, automatic human takeover pauses, and spam hiding |
+| **Integrations** | Limited webhooks | Full REST API and native `instance-mcp` server |
+
+---
+
+## Core Stack Components
+
+Instance is built as a modular TypeScript monorepo using Turborepo and pnpm:
+
+- **Web Dashboard (`apps/web`)**: Next.js 16 frontend with React Flow (`@xyflow/react`). Hosts the AI Sales Chat inbox, Visual Automation Flow Builder, CRM and Kanban board, Audience Lists, Bio Link Studio, Content Scheduler, Performance Analytics, and Workspace Settings.
+- **API Server (`apps/api`)**: NestJS 11 backend serving internal dashboard endpoints, `/api/v1/*` public REST API routes, outbound webhooks, and incoming Meta Graph API webhook ingestion.
+- **Worker Service (`apps/workers`)**: BullMQ background workers processing outbound DMs, public comment replies, Instagram profile enrichment, and scheduled post publishing without blocking HTTP requests.
+- **AI Connectors (`packages/ai-connectors`)**: Unified multi-provider adapter supporting Groq, OpenAI, Anthropic, xAI, DeepSeek, Gemini, OpenRouter, Mistral, Perplexity, and custom OpenAI-compatible endpoints with automatic failover.
+- **Email Connectors (`packages/email-connectors`)**: Dual-write and bulk-sync adapters for Klaviyo, Mailchimp, Kit, Flodesk, and ActiveCampaign.
+- **MCP Server (`packages/mcp`)**: Official `instance-mcp` package enabling Claude Desktop, Cursor, Windsurf, and Claude Code to query leads, manage tags, schedule posts, and trigger automations.
+- **Database and Queues**: PostgreSQL 16 (via Prisma ORM in `packages/prisma`) and Redis 7 for BullMQ queues, rate-limit token buckets, and webhook deduplication.
+
+---
+
+## Next Steps
+
+- Ready to run locally? Follow the [Installation](/installation) guide.
+- Prefer containers? Jump straight to [Docker Setup](/docker).
+- Ready to connect Instagram? Follow [Instagram Setup](/instagram-setup) and [Meta App Review](/meta-app-review).
+- Want to explore features? Start with [AI Sales Chat](/features/sales-chat) or [Automations](/features/automations).

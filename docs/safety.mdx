@@ -1,0 +1,84 @@
+---
+title: "Safety & Anti-Ban Architecture"
+description: "How Instance protects your Instagram account with Meta messaging windows, Redis token-bucket rate limiters, jitter, health tracking, spam shield, and webhook deduplication."
+---
+
+Instance is built to keep your connected Instagram account safe and compliant with Meta's Graph API policies. Instead of blasting messages synchronously, every outbound action passes through rate limiters, messaging window checks, and collision guards.
+
+---
+
+## 1. Messaging Windows (24-Hour Rule & 7-Day Human Agent)
+
+Meta enforces strict time limits on when a business can DM a user after their last inbound interaction:
+
+- **24-Hour Standard Window**: Automated funnels, AI Sales Agent replies, and follow-up sequences only send within 24 hours of the user's last inbound message.
+  - Automation waiting nodes (`WAITING` state) automatically expire after 24 hours.
+  - AI Sales Agent follow-up delays are capped at `23.83` hours to stay safely inside the 24-hour window.
+- **7-Day Human Reply Agent (`HUMAN_AGENT` Tag)**: In **Sales Chat** (`Dashboard -> Sales Chat`), human team members can reply between **24 hours and 168 hours (7 days)** after the user's last message. Instance automatically attaches `messaging_type: "MESSAGE_TAG"` with `tag: "HUMAN_AGENT"` (and retries with `HUMAN_AGENT` if Meta returns a 24-hour window error).
+- **After 168 Hours (7 Days)**: Outbound DM sending is blocked in Sales Chat to prevent policy violations, and the composer prompts you to leave an internal **Whisper Note** instead.
+
+---
+
+## 2. Token-Bucket Rate Limiters & Thread Pacing
+
+The worker service (`apps/workers`) enforces atomic Redis Lua token-bucket limits (`dm-rate-limiter.ts`) before calling the Meta Graph API. All limits can be tuned via environment variables:
+
+| Limiter | Default Limit | Env Variable Override |
+| :--- | :--- | :--- |
+| **DM Send Burst** | `100` / second | `META_SEND_RATE_LIMIT_PER_SEC` |
+| **Private Replies (Comment-to-DM)** | `750` / hour (rolling) | `META_PRIVATE_REPLY_RATE_LIMIT_PER_HOUR` |
+| **Public Comment Replies** | `60` / hour | `META_COMMENT_REPLY_RATE_LIMIT_PER_HOUR` |
+| **Media Messages** | `10` / second | `META_MEDIA_RATE_LIMIT_PER_SEC` |
+| **Live Comment Replies** | `100` / second | `META_LIVE_COMMENT_RATE_LIMIT_PER_SEC` |
+| **Per-Thread Pacing** | `1.0` second min gap per recipient | `META_THREAD_PACING_MIN_INTERVAL_SEC` |
+| **Conversation Sync** | `2` / second | `META_CONVERSATION_RATE_LIMIT_PER_SEC` |
+
+When any bucket is full, Instance throws `RateLimitRescheduleError` and reschedules the BullMQ job cleanly instead of dropping the message.
+
+---
+
+## 3. Natural Jitter & Staggering
+
+- **AI Agent Reply Jitter**: When replying in DMs, the AI agent adds a random `1 to 4 seconds` delay on top of the configured `replyDelaySeconds` (default `3s`) so responses feel natural.
+- **Worker Retry Jitter**: Rate-limited reschedules add `0.5 to 2.5 seconds` of random jitter, and failed job retries add `0 to 2 seconds` of backoff jitter to prevent thundering-herd spikes.
+
+---
+
+## 4. Account Health, Error Handling & Circuit Breakers
+
+- **Pause Check Before Send**: Every worker job checks `account.health.isPaused` before sending. Paused accounts do not send outbound traffic.
+- **Meta Throttling Detection**: If Meta returns rate-limit error codes (`#4`, `#17`, `#32`, `#613`, or HTTP `429`), Instance logs the error, marks the account health status as `THROTTLED`, increments `consecutiveErrors`, and reschedules the job with a `60-second` cooldown.
+- **Automatic Recovery Cron**: Scheduled maintenance resets hourly rate-limit counters (clearing `THROTTLED` status) and auto-resumes paused accounts every 10 minutes once `resumeAt` has passed (unless `status === "BLOCKED"`).
+- **Token Expiry Detection (Error `190`)**: Expired or revoked OAuth tokens are flagged immediately so you can reconnect in **Dashboard -> Settings -> Account Profile**.
+- **AI Connector Circuit Breaker**: LLM provider calls enforce a configurable circuit breaker timeout (default `8 seconds`) and fall back to your next configured AI provider or human handoff bridge message.
+
+---
+
+## 5. Human Takeover, Deduplication & Media Safety
+
+- **Human Takeover (30-Minute Pause)**: If you reply manually from the Instagram mobile app or Meta Business Suite, Instance detects the outbound echo webhook, automatically pauses bot automations for **30 minutes** (`automationPausedUntil`), and turns off AI for that conversation (`isAiActive: false`) so the bot never talks over you.
+- **Webhook Security & Deduplication**: Every incoming Meta webhook is verified with HMAC-SHA256 (`crypto.timingSafeEqual`) against `INSTAGRAM_APP_SECRET` and deduplicated in Redis (`SET NX EX 86400`) by `messageMid` / `commentId` so Meta retries never trigger duplicate flows.
+- **Idempotent Job Checkpointing**: Workers checkpoint `sentMessageId` and `sentCommentId` on the job payload so retries never double-send the same DM or comment reply.
+- **Video-as-Link Safety**: Outbound video URLs in DMs are converted into clickable links rather than binary video attachments to avoid Meta attachment rejections.
+
+---
+
+## 6. Negative Sentiment & Spam Shield
+
+Comment and Live Comment triggers include a built-in **Negative Sentiment Shield** (`strict`, `moderate`, or `loose` sensitivity plus custom blocklists):
+
+- Automatically detects spam patterns (Telegram/WhatsApp/crypto/phone/hack), toxic keywords, and refund disputes.
+- Can automatically **hide** harmful comments via the Meta Graph API (`?hide=true`) and **skip** sending automated promo DMs to spammers.
+
+---
+
+## 7. New Account Warm-Up Playbook
+
+If your Instagram account is brand new or has never used API automation, ramp up volume gradually over 4 weeks:
+
+| Week | Recommended Daily DMs | Notes |
+| :--- | :--- | :--- |
+| **Week 1** | `30 - 50` DMs/day | Start with Story Mentions and 1-2 high-intent Comment-to-DM posts. |
+| **Week 2** | `100 - 150` DMs/day | Enable AI Sales Chat with `safetyMessageCap` set to `15-20`. |
+| **Week 3** | `250 - 400` DMs/day | Add Reel Comment-to-DM funnels and Follower Gate checks. |
+| **Week 4+** | Scaled | Operate up to Meta's standard hourly limits with health monitoring active. |
