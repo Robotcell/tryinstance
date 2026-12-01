@@ -64,6 +64,8 @@ Copy the HTTPS forwarding URL (for example, `https://abc123.ngrok-free.app`) and
 - **Callback URL**: `https://abc123.ngrok-free.app/api/webhook/instagram`
 - **Verify Token**: Must match `META_WEBHOOK_VERIFY_TOKEN` in your `.env` (defaults to `instance_verify_token` if unset).
 
+Before clicking **Verify and Save**, switch **App Mode** from **Development** to **Live** in the top bar of the Meta Developer Dashboard. Webhooks deliver much more reliably in Live Mode, and turning it on will not break your local testing (automations for non-tester public accounts simply stay gated until App Review permissions are approved).
+
 Click **Verify and Save**.
 
 ---
