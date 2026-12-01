@@ -105,6 +105,7 @@ claude mcp add instance -- npx -y instance-mcp
 # Or run directly via npx (used by Claude Desktop, Cursor, and Windsurf)
 npx -y instance-mcp
 ```
+Browse the **[instance mcp](https://www.npmjs.com/package/instance-mcp)**
 
 ---
 
