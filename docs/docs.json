@@ -69,7 +69,6 @@
           "features/automations",
           "features/crm",
           "features/audience",
-          "features/email",
           "features/bio-links",
           "features/posting",
           "features/analytics",
@@ -87,8 +86,123 @@
             ]
           },
           {
-            "group": "Endpoints",
-            "openapi": "openapi.json"
+            "group": "Workspace",
+            "openapi": "openapi.json",
+            "pages": [
+              "GET /api/v1/workspace/info",
+              "GET /api/v1/tags",
+              "POST /api/v1/tags",
+              "DELETE /api/v1/tags/{name}",
+              "GET /api/v1/pipelines",
+              "GET /api/v1/automations"
+            ]
+          },
+          {
+            "group": "Contacts",
+            "openapi": "openapi.json",
+            "pages": [
+              "GET /api/v1/contacts",
+              "POST /api/v1/contacts",
+              "GET /api/v1/contacts/find",
+              "GET /api/v1/contacts/team",
+              "GET /api/v1/contacts/{id}",
+              "PATCH /api/v1/contacts/{id}",
+              "POST /api/v1/contacts/{id}/tags",
+              "DELETE /api/v1/contacts/{id}/tags/{name}",
+              "POST /api/v1/contacts/{id}/status",
+              "POST /api/v1/contacts/{id}/assign",
+              "GET /api/v1/contacts/{id}/messages",
+              "GET /api/v1/contacts/{id}/executions"
+            ]
+          },
+          {
+            "group": "Conversations",
+            "openapi": "openapi.json",
+            "pages": [
+              "GET /api/v1/conversations",
+              "GET /api/v1/conversations/{id}/messages",
+              "POST /api/v1/conversations/{id}/toggle-ai",
+              "POST /api/v1/conversations/{id}/notes",
+              "POST /api/v1/conversations/{id}/close-deal"
+            ]
+          },
+          {
+            "group": "Messages",
+            "openapi": "openapi.json",
+            "pages": [
+              "POST /api/v1/messages/send"
+            ]
+          },
+          {
+            "group": "Automations",
+            "openapi": "openapi.json",
+            "pages": [
+              "POST /api/v1/automations/{id}/trigger",
+              "GET /api/v1/automations/{id}/executions",
+              "PATCH /api/v1/automations/{id}"
+            ]
+          },
+          {
+            "group": "Audience Lists",
+            "openapi": "openapi.json",
+            "pages": [
+              "GET /api/v1/audience-lists",
+              "POST /api/v1/audience-lists",
+              "GET /api/v1/audience-lists/{id}/contacts",
+              "POST /api/v1/audience-lists/{id}/assign",
+              "DELETE /api/v1/audience-lists/{id}"
+            ]
+          },
+          {
+            "group": "Bio Links",
+            "openapi": "openapi.json",
+            "pages": [
+              "GET /api/v1/bio-links",
+              "PATCH /api/v1/bio-links",
+              "GET /api/v1/bio-links/links",
+              "POST /api/v1/bio-links/links",
+              "DELETE /api/v1/bio-links/links/{linkId}",
+              "GET /api/v1/bio-links/products",
+              "GET /api/v1/bio-links/leads",
+              "GET /api/v1/bio-links/analytics"
+            ]
+          },
+          {
+            "group": "Posts",
+            "openapi": "openapi.json",
+            "pages": [
+              "GET /api/v1/posts",
+              "POST /api/v1/posts/schedule",
+              "DELETE /api/v1/posts/{id}"
+            ]
+          },
+          {
+            "group": "Instagram",
+            "openapi": "openapi.json",
+            "pages": [
+              "GET /api/v1/instagram/media",
+              "GET /api/v1/instagram/story-mentions",
+              "GET /api/v1/instagram/icebreakers",
+              "POST /api/v1/instagram/icebreakers"
+            ]
+          },
+          {
+            "group": "Analytics",
+            "openapi": "openapi.json",
+            "pages": [
+              "GET /api/v1/analytics/overview",
+              "GET /api/v1/analytics/funnel"
+            ]
+          },
+          {
+            "group": "Webhooks",
+            "openapi": "openapi.json",
+            "pages": [
+              "GET /api/v1/webhooks",
+              "POST /api/v1/webhooks",
+              "POST /api/v1/webhooks/{id}/test",
+              "DELETE /api/v1/webhooks/{id}"
+            ]
           }
         ]
       },
