@@ -33,50 +33,157 @@
       "SuccessEnvelope": {
         "type": "object",
         "properties": {
-          "status": { "type": "string", "example": "success" },
-          "data": { "type": "object" }
+          "status": {
+            "type": "string",
+            "example": "success"
+          },
+          "data": {
+            "type": "object"
+          }
         }
       },
       "ErrorEnvelope": {
         "type": "object",
         "properties": {
-          "status": { "type": "string", "example": "error" },
-          "message": { "type": "string", "example": "Resource not found" },
-          "code": { "type": "integer", "example": 404 }
+          "status": {
+            "type": "string",
+            "example": "error"
+          },
+          "message": {
+            "type": "string",
+            "example": "Resource not found"
+          },
+          "code": {
+            "type": "integer",
+            "example": 404
+          }
         }
       }
     }
   },
   "tags": [
-    { "name": "Workspace", "description": "Workspace info, tags, pipelines, and automations list" },
-    { "name": "Contacts", "description": "CRM leads, tags, stages, assignments, and history" },
-    { "name": "Conversations", "description": "Sales Chat threads, AI toggle, Whisper Notes, and deal closing" },
-    { "name": "Messages", "description": "Send outbound Instagram DMs" },
-    { "name": "Automations", "description": "Trigger, update, and inspect automation executions" },
-    { "name": "Audience Lists", "description": "Segmented email/phone contact lists" },
-    { "name": "Bio Links", "description": "Bio Link page settings, links, products, leads, and analytics" },
-    { "name": "Posts", "description": "Schedule and manage Instagram Photos, Reels, Carousels, and Stories" },
-    { "name": "Instagram", "description": "Media, Story mentions, and DM Icebreakers" },
-    { "name": "Analytics", "description": "Workspace overview and sales funnel metrics" },
-    { "name": "Webhooks", "description": "Manage outbound HMAC-SHA256 webhooks" }
+    {
+      "name": "Workspace",
+      "description": "Workspace info, tags, pipelines, and automations list"
+    },
+    {
+      "name": "Contacts",
+      "description": "CRM leads, tags, stages, assignments, and history"
+    },
+    {
+      "name": "Conversations",
+      "description": "Sales Chat threads, AI toggle, Whisper Notes, and deal closing"
+    },
+    {
+      "name": "Messages",
+      "description": "Send outbound Instagram DMs"
+    },
+    {
+      "name": "Automations",
+      "description": "Trigger, update, and inspect automation executions"
+    },
+    {
+      "name": "Audience Lists",
+      "description": "Segmented email/phone contact lists"
+    },
+    {
+      "name": "Bio Links",
+      "description": "Bio Link page settings, links, products, leads, and analytics"
+    },
+    {
+      "name": "Posts",
+      "description": "Schedule and manage Instagram Photos, Reels, Carousels, and Stories"
+    },
+    {
+      "name": "Instagram",
+      "description": "Media, Story mentions, and DM Icebreakers"
+    },
+    {
+      "name": "Analytics",
+      "description": "Workspace overview and sales funnel metrics"
+    },
+    {
+      "name": "Webhooks",
+      "description": "Manage outbound HMAC-SHA256 webhooks"
+    }
   ],
   "paths": {
     "/api/v1/workspace/info": {
       "get": {
-        "tags": ["Workspace"],
+        "tags": [
+          "Workspace"
+        ],
         "summary": "Get workspace info",
         "description": "Returns workspace metadata and connected Instagram account details.",
-        "responses": { "200": { "description": "Workspace metadata" } }
+        "responses": {
+          "200": {
+            "description": "Workspace metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "id": "cmp_123",
+                    "name": "Acme Growth",
+                    "company_id": "cmp_123",
+                    "website_url": "https://acme.example.com",
+                    "company_email": "team@acme.example.com",
+                    "instagram_handle": "acmegrowth",
+                    "created_at": "2026-01-15T10:00:00.000Z",
+                    "connected_instagram_accounts": [
+                      {
+                        "id": "ig_acc_1",
+                        "username": "acmegrowth",
+                        "profilePictureUrl": "https://cdn.example.com/avatar.jpg",
+                        "accountType": "BUSINESS",
+                        "isActive": true,
+                        "connectedAt": "2026-01-15T10:05:00.000Z"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/tags": {
       "get": {
-        "tags": ["Workspace"],
+        "tags": [
+          "Workspace"
+        ],
         "summary": "List workspace tags",
-        "responses": { "200": { "description": "List of company tags" } }
+        "responses": {
+          "200": {
+            "description": "List of company tags",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "tags": [
+                      "VIP",
+                      "High Budget",
+                      "Booked Call"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
       },
       "post": {
-        "tags": ["Workspace"],
+        "tags": [
+          "Workspace"
+        ],
         "summary": "Create workspace tag",
         "requestBody": {
           "required": true,
@@ -84,58 +191,300 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["name"],
-                "properties": { "name": { "type": "string", "example": "VIP" } }
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "example": "VIP"
+                  }
+                }
               }
             }
           }
         },
-        "responses": { "201": { "description": "Created tag" } }
+        "responses": {
+          "201": {
+            "description": "Created tag",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "tag": "VIP"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/tags/{name}": {
       "delete": {
-        "tags": ["Workspace"],
+        "tags": [
+          "Workspace"
+        ],
         "summary": "Delete workspace tag",
         "parameters": [
-          { "name": "name", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
-        "responses": { "200": { "description": "Tag deleted" } }
+        "responses": {
+          "200": {
+            "description": "Tag removed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "message": "Tag 'VIP' removed successfully"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/pipelines": {
       "get": {
-        "tags": ["Workspace"],
+        "tags": [
+          "Workspace"
+        ],
         "summary": "List pipeline stages",
-        "responses": { "200": { "description": "Configured CRM deal stages" } }
+        "responses": {
+          "200": {
+            "description": "Pipeline stages and tags",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "custom_statuses": [
+                      "New",
+                      "Engaged",
+                      "AI Qualified",
+                      "Booked",
+                      "Closed Won"
+                    ],
+                    "custom_tags": [
+                      "VIP",
+                      "High Budget"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/automations": {
       "get": {
-        "tags": ["Workspace"],
+        "tags": [
+          "Workspace"
+        ],
         "summary": "List automations",
-        "responses": { "200": { "description": "List of workspace automations" } }
+        "responses": {
+          "200": {
+            "description": "List of workspace automations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": [
+                    {
+                      "id": "auto_1",
+                      "name": "Reel Comment Funnel",
+                      "description": "Sends pricing guide on keyword comment",
+                      "is_active": true,
+                      "trigger_type": "COMMENT",
+                      "trigger_keywords": [
+                        "PRICE",
+                        "INFO"
+                      ],
+                      "created_at": "2026-02-01T12:00:00.000Z",
+                      "updated_at": "2026-03-01T12:00:00.000Z"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/contacts": {
       "get": {
-        "tags": ["Contacts"],
+        "tags": [
+          "Contacts"
+        ],
         "summary": "List contacts",
         "parameters": [
-          { "name": "page", "in": "query", "schema": { "type": "integer", "default": 1 } },
-          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 25 } },
-          { "name": "search", "in": "query", "schema": { "type": "string" } },
-          { "name": "status", "in": "query", "schema": { "type": "string" } },
-          { "name": "tag", "in": "query", "schema": { "type": "string" } },
-          { "name": "qualified", "in": "query", "schema": { "type": "string" } },
-          { "name": "minScore", "in": "query", "schema": { "type": "number" } },
-          { "name": "maxScore", "in": "query", "schema": { "type": "number" } },
-          { "name": "sortBy", "in": "query", "schema": { "type": "string", "enum": ["newest", "oldest", "score_desc", "updated"] } }
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 25
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "qualified",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "minScore",
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "maxScore",
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "newest",
+                "oldest",
+                "score_desc",
+                "updated"
+              ]
+            }
+          },
+          {
+            "name": "createdAfter",
+            "in": "query",
+            "required": false,
+            "description": "Filter contacts created on or after this ISO date-time",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "updatedAfter",
+            "in": "query",
+            "required": false,
+            "description": "Filter contacts updated on or after this ISO date-time",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
         ],
-        "responses": { "200": { "description": "Paginated contacts" } }
+        "responses": {
+          "200": {
+            "description": "Paginated list of contacts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": [
+                    {
+                      "id": "cm3abc123contact",
+                      "ig_username": "sarah_coach",
+                      "ig_id": "17841400000000001",
+                      "name": "Sarah Jenkins",
+                      "email": "sarah@example.com",
+                      "phone": "+14155552671",
+                      "followers_count": 14200,
+                      "following_count": 420,
+                      "qualification_score": 88,
+                      "qualification_summary": "High-intent coaching business owner looking for Q2 scaling.",
+                      "is_qualified": true,
+                      "status": "Qualified",
+                      "tags": [
+                        "VIP",
+                        "High Budget"
+                      ],
+                      "assigned_to": {
+                        "id": "usr_123",
+                        "name": "Alex Rivera",
+                        "email": "alex@company.com",
+                        "role": "MAINTAINER"
+                      },
+                      "last_interaction": "2026-04-10T14:22:00.000Z",
+                      "created_at": "2026-04-01T09:15:00.000Z"
+                    }
+                  ],
+                  "pagination": {
+                    "page": 1,
+                    "limit": 25,
+                    "total": 142,
+                    "total_pages": 6
+                  }
+                }
+              }
+            }
+          }
+        }
       },
       "post": {
-        "tags": ["Contacts"],
+        "tags": [
+          "Contacts"
+        ],
         "summary": "Create or sync contact",
         "requestBody": {
           "required": true,
@@ -144,53 +493,250 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "username": { "type": "string", "example": "sarah_coach" },
-                  "name": { "type": "string", "example": "Sarah Jenkins" },
-                  "email": { "type": "string", "example": "sarah@example.com" },
-                  "phone": { "type": "string", "example": "+14155552671" },
-                  "status": { "type": "string", "example": "Qualified" },
-                  "tags": { "type": "array", "items": { "type": "string" } }
+                  "username": {
+                    "type": "string",
+                    "example": "sarah_coach"
+                  },
+                  "name": {
+                    "type": "string",
+                    "example": "Sarah Jenkins"
+                  },
+                  "email": {
+                    "type": "string",
+                    "example": "sarah@example.com"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "example": "+14155552671"
+                  },
+                  "status": {
+                    "type": "string",
+                    "example": "Qualified"
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
           }
         },
-        "responses": { "201": { "description": "Contact created or synced" } }
+        "responses": {
+          "201": {
+            "description": "Created contact",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "id": "cm3abc123contact",
+                    "ig_username": "sarah_coach",
+                    "ig_id": "17841400000000001",
+                    "name": "Sarah Jenkins",
+                    "email": "sarah@example.com",
+                    "phone": "+14155552671",
+                    "followers_count": 14200,
+                    "following_count": 420,
+                    "qualification_score": 88,
+                    "qualification_summary": "High-intent coaching business owner looking for Q2 scaling.",
+                    "is_qualified": true,
+                    "status": "Qualified",
+                    "tags": [
+                      "VIP",
+                      "High Budget"
+                    ],
+                    "assigned_to": null,
+                    "last_interaction": "2026-04-10T14:22:00.000Z",
+                    "created_at": "2026-04-01T09:15:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/contacts/find": {
       "get": {
-        "tags": ["Contacts"],
+        "tags": [
+          "Contacts"
+        ],
         "summary": "Find contact",
         "parameters": [
-          { "name": "username", "in": "query", "schema": { "type": "string" } },
-          { "name": "email", "in": "query", "schema": { "type": "string" } },
-          { "name": "phone", "in": "query", "schema": { "type": "string" } }
+          {
+            "name": "username",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "email",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "phone",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
-        "responses": { "200": { "description": "Matched contact" } }
+        "responses": {
+          "200": {
+            "description": "Matched contact",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "id": "cm3abc123contact",
+                    "ig_username": "sarah_coach",
+                    "ig_id": "17841400000000001",
+                    "name": "Sarah Jenkins",
+                    "email": "sarah@example.com",
+                    "phone": "+14155552671",
+                    "followers_count": 14200,
+                    "following_count": 420,
+                    "qualification_score": 88,
+                    "qualification_summary": "High-intent coaching business owner looking for Q2 scaling.",
+                    "is_qualified": true,
+                    "status": "Qualified",
+                    "tags": [
+                      "VIP",
+                      "High Budget"
+                    ],
+                    "assigned_to": {
+                      "id": "usr_123",
+                      "name": "Alex Rivera",
+                      "email": "alex@company.com",
+                      "role": "MAINTAINER"
+                    },
+                    "last_interaction": "2026-04-10T14:22:00.000Z",
+                    "created_at": "2026-04-01T09:15:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/contacts/team": {
       "get": {
-        "tags": ["Contacts"],
+        "tags": [
+          "Contacts"
+        ],
         "summary": "List assignable team members",
-        "responses": { "200": { "description": "Team members" } }
+        "responses": {
+          "200": {
+            "description": "Workspace team members",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": [
+                    {
+                      "id": "usr_123",
+                      "name": "Alex Rivera",
+                      "email": "alex@company.com",
+                      "role": "MAINTAINER"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/contacts/{id}": {
       "get": {
-        "tags": ["Contacts"],
+        "tags": [
+          "Contacts"
+        ],
         "summary": "Get contact by ID",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
-        "responses": { "200": { "description": "Contact profile" } }
+        "responses": {
+          "200": {
+            "description": "Contact details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "id": "cm3abc123contact",
+                    "ig_username": "sarah_coach",
+                    "ig_id": "17841400000000001",
+                    "name": "Sarah Jenkins",
+                    "email": "sarah@example.com",
+                    "phone": "+14155552671",
+                    "followers_count": 14200,
+                    "following_count": 420,
+                    "qualification_score": 88,
+                    "qualification_summary": "High-intent coaching business owner looking for Q2 scaling.",
+                    "is_qualified": true,
+                    "status": "Qualified",
+                    "tags": [
+                      "VIP",
+                      "High Budget"
+                    ],
+                    "assigned_to": {
+                      "id": "usr_123",
+                      "name": "Alex Rivera",
+                      "email": "alex@company.com",
+                      "role": "MAINTAINER"
+                    },
+                    "last_interaction": "2026-04-10T14:22:00.000Z",
+                    "created_at": "2026-04-01T09:15:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        }
       },
       "patch": {
-        "tags": ["Contacts"],
+        "tags": [
+          "Contacts"
+        ],
         "summary": "Update contact",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "requestBody": {
           "required": true,
@@ -199,25 +745,82 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "name": { "type": "string" },
-                  "email": { "type": "string" },
-                  "phone": { "type": "string" },
-                  "status": { "type": "string" },
-                  "tags": { "type": "array", "items": { "type": "string" } }
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
           }
         },
-        "responses": { "200": { "description": "Updated contact" } }
+        "responses": {
+          "200": {
+            "description": "Updated contact",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "id": "cm3abc123contact",
+                    "ig_username": "sarah_coach",
+                    "ig_id": "17841400000000001",
+                    "name": "Sarah Jenkins",
+                    "email": "sarah@example.com",
+                    "phone": "+14155552671",
+                    "followers_count": 14200,
+                    "following_count": 420,
+                    "qualification_score": 88,
+                    "qualification_summary": "High-intent coaching business owner looking for Q2 scaling.",
+                    "is_qualified": true,
+                    "status": "Qualified",
+                    "tags": [
+                      "VIP",
+                      "High Budget"
+                    ],
+                    "assigned_to": null,
+                    "last_interaction": "2026-04-10T14:22:00.000Z",
+                    "created_at": "2026-04-01T09:15:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/contacts/{id}/tags": {
       "post": {
-        "tags": ["Contacts"],
+        "tags": [
+          "Contacts"
+        ],
         "summary": "Add tags to contact",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "requestBody": {
           "required": true,
@@ -225,32 +828,140 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["tags"],
-                "properties": { "tags": { "type": "array", "items": { "type": "string" }, "example": ["VIP", "Hot Lead"] } }
+                "required": [
+                  "tags"
+                ],
+                "properties": {
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "example": [
+                      "VIP",
+                      "Hot Lead"
+                    ]
+                  }
+                }
               }
             }
           }
         },
-        "responses": { "200": { "description": "Tags added" } }
+        "responses": {
+          "200": {
+            "description": "Tags updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "id": "cm3abc123contact",
+                    "ig_username": "sarah_coach",
+                    "ig_id": "17841400000000001",
+                    "name": "Sarah Jenkins",
+                    "email": "sarah@example.com",
+                    "phone": "+14155552671",
+                    "followers_count": 14200,
+                    "following_count": 420,
+                    "qualification_score": 88,
+                    "qualification_summary": "High-intent coaching business owner looking for Q2 scaling.",
+                    "is_qualified": true,
+                    "status": "Qualified",
+                    "tags": [
+                      "VIP",
+                      "High Budget"
+                    ],
+                    "assigned_to": null,
+                    "last_interaction": "2026-04-10T14:22:00.000Z",
+                    "created_at": "2026-04-01T09:15:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/contacts/{id}/tags/{name}": {
       "delete": {
-        "tags": ["Contacts"],
+        "tags": [
+          "Contacts"
+        ],
         "summary": "Remove tag from contact",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } },
-          { "name": "name", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
-        "responses": { "200": { "description": "Tag removed" } }
+        "responses": {
+          "200": {
+            "description": "Tag removed from contact",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "id": "cm3abc123contact",
+                    "ig_username": "sarah_coach",
+                    "ig_id": "17841400000000001",
+                    "name": "Sarah Jenkins",
+                    "email": "sarah@example.com",
+                    "phone": "+14155552671",
+                    "followers_count": 14200,
+                    "following_count": 420,
+                    "qualification_score": 88,
+                    "qualification_summary": "High-intent coaching business owner looking for Q2 scaling.",
+                    "is_qualified": true,
+                    "status": "Qualified",
+                    "tags": [
+                      "VIP",
+                      "High Budget"
+                    ],
+                    "assigned_to": null,
+                    "last_interaction": "2026-04-10T14:22:00.000Z",
+                    "created_at": "2026-04-01T09:15:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/contacts/{id}/status": {
       "post": {
-        "tags": ["Contacts"],
+        "tags": [
+          "Contacts"
+        ],
         "summary": "Update contact pipeline status",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "requestBody": {
           "required": true,
@@ -258,21 +969,72 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["status"],
-                "properties": { "status": { "type": "string", "example": "Qualified" } }
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "example": "Qualified"
+                  }
+                }
               }
             }
           }
         },
-        "responses": { "200": { "description": "Status updated" } }
+        "responses": {
+          "200": {
+            "description": "Pipeline stage updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "id": "cm3abc123contact",
+                    "ig_username": "sarah_coach",
+                    "ig_id": "17841400000000001",
+                    "name": "Sarah Jenkins",
+                    "email": "sarah@example.com",
+                    "phone": "+14155552671",
+                    "followers_count": 14200,
+                    "following_count": 420,
+                    "qualification_score": 88,
+                    "qualification_summary": "High-intent coaching business owner looking for Q2 scaling.",
+                    "is_qualified": true,
+                    "status": "Qualified",
+                    "tags": [
+                      "VIP",
+                      "High Budget"
+                    ],
+                    "assigned_to": null,
+                    "last_interaction": "2026-04-10T14:22:00.000Z",
+                    "created_at": "2026-04-01T09:15:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/contacts/{id}/assign": {
       "post": {
-        "tags": ["Contacts"],
+        "tags": [
+          "Contacts"
+        ],
         "summary": "Assign contact to teammate",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "requestBody": {
           "required": true,
@@ -280,57 +1042,356 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "properties": { "assignedToUserId": { "type": ["string", "null"] } }
+                "properties": {
+                  "assignedToUserId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
               }
             }
           }
         },
-        "responses": { "200": { "description": "Assignment updated" } }
+        "responses": {
+          "200": {
+            "description": "Contact assigned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "id": "cm3abc123contact",
+                    "ig_username": "sarah_coach",
+                    "ig_id": "17841400000000001",
+                    "name": "Sarah Jenkins",
+                    "email": "sarah@example.com",
+                    "phone": "+14155552671",
+                    "followers_count": 14200,
+                    "following_count": 420,
+                    "qualification_score": 88,
+                    "qualification_summary": "High-intent coaching business owner looking for Q2 scaling.",
+                    "is_qualified": true,
+                    "status": "Qualified",
+                    "tags": [
+                      "VIP",
+                      "High Budget"
+                    ],
+                    "assigned_to": {
+                      "id": "usr_123",
+                      "name": "Alex Rivera",
+                      "email": "alex@company.com",
+                      "role": "MAINTAINER"
+                    },
+                    "last_interaction": "2026-04-10T14:22:00.000Z",
+                    "created_at": "2026-04-01T09:15:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/contacts/{id}/messages": {
       "get": {
-        "tags": ["Contacts"],
+        "tags": [
+          "Contacts"
+        ],
         "summary": "Get contact DM history",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of messages to return (default 50, max 100)",
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "maximum": 100
+            }
+          }
         ],
-        "responses": { "200": { "description": "DM messages" } }
+        "responses": {
+          "200": {
+            "description": "Contact DM history",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "contact_id": "cm3abc123contact",
+                    "conversation_id": "conv_123",
+                    "is_ai_active": true,
+                    "funnel_stage": "Qualified",
+                    "messages": [
+                      {
+                        "id": "msg_1",
+                        "direction": "INBOUND",
+                        "message_type": "TEXT",
+                        "content": "How much is the coaching program?",
+                        "sent_at": "2026-04-10T14:20:00.000Z"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/contacts/{id}/executions": {
       "get": {
-        "tags": ["Contacts"],
+        "tags": [
+          "Contacts"
+        ],
         "summary": "Get contact automation runs",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of executions to return (default 25, max 100)",
+            "schema": {
+              "type": "integer",
+              "default": 25,
+              "maximum": 100
+            }
+          }
         ],
-        "responses": { "200": { "description": "Automation executions" } }
+        "responses": {
+          "200": {
+            "description": "Automation executions for contact",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": [
+                    {
+                      "id": "exec_1",
+                      "automation_id": "auto_1",
+                      "automation_name": "Reel Comment Funnel",
+                      "trigger_type": "COMMENT",
+                      "status": "COMPLETED",
+                      "current_node_id": "node_end",
+                      "started_at": "2026-04-10T14:19:00.000Z",
+                      "completed_at": "2026-04-10T14:19:05.000Z",
+                      "error": null
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/conversations": {
       "get": {
-        "tags": ["Conversations"],
+        "tags": [
+          "Conversations"
+        ],
         "summary": "List Sales Chat conversations",
-        "responses": { "200": { "description": "Conversations list" } }
+        "responses": {
+          "200": {
+            "description": "Paginated Sales Chat conversations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": [
+                    {
+                      "id": "conv_123",
+                      "instagram_account_id": "ig_acc_1",
+                      "participant_id": "17841400000000001",
+                      "participant_username": "sarah_coach",
+                      "is_ai_active": true,
+                      "funnel_stage": "Qualified",
+                      "assigned_to": {
+                        "id": "usr_123",
+                        "name": "Alex Rivera",
+                        "email": "alex@company.com",
+                        "role": "MAINTAINER"
+                      },
+                      "last_message_at": "2026-04-10T14:22:00.000Z",
+                      "last_message": {
+                        "id": "msg_2",
+                        "direction": "OUTBOUND",
+                        "content": "Here is our booking link!",
+                        "sent_at": "2026-04-10T14:22:00.000Z"
+                      },
+                      "created_at": "2026-04-01T09:15:00.000Z"
+                    }
+                  ],
+                  "pagination": {
+                    "page": 1,
+                    "limit": 25,
+                    "total": 48,
+                    "total_pages": 2
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Page number (default 1)",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Conversations per page (default 25, max 100)",
+            "schema": {
+              "type": "integer",
+              "default": 25,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "aiActive",
+            "in": "query",
+            "required": false,
+            "description": "Filter by AI active state ('true' or 'false')",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
+            "name": "stage",
+            "in": "query",
+            "required": false,
+            "description": "Filter by pipeline stage name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "archived",
+            "in": "query",
+            "required": false,
+            "description": "Filter archived conversations ('true' or 'false')",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          }
+        ]
       }
     },
     "/api/v1/conversations/{id}/messages": {
       "get": {
-        "tags": ["Conversations"],
+        "tags": [
+          "Conversations"
+        ],
         "summary": "Get conversation messages",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of messages to return (default 50, max 100)",
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "maximum": 100
+            }
+          }
         ],
-        "responses": { "200": { "description": "Conversation messages" } }
+        "responses": {
+          "200": {
+            "description": "Conversation messages",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": [
+                    {
+                      "id": "msg_1",
+                      "direction": "INBOUND",
+                      "message_type": "TEXT",
+                      "content": "How much is it?",
+                      "sent_at": "2026-04-10T14:20:00.000Z"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/conversations/{id}/toggle-ai": {
       "post": {
-        "tags": ["Conversations"],
+        "tags": [
+          "Conversations"
+        ],
         "summary": "Toggle AI Sales Agent",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "requestBody": {
           "required": true,
@@ -338,20 +1399,52 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "properties": { "isAiActive": { "type": "boolean", "example": false } }
+                "properties": {
+                  "isAiActive": {
+                    "type": "boolean",
+                    "example": false
+                  }
+                }
               }
             }
           }
         },
-        "responses": { "200": { "description": "AI state updated" } }
+        "responses": {
+          "200": {
+            "description": "AI state updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "success": true,
+                    "message": "AI enabled successfully"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/conversations/{id}/notes": {
       "post": {
-        "tags": ["Conversations"],
+        "tags": [
+          "Conversations"
+        ],
         "summary": "Add internal Whisper Note",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "requestBody": {
           "required": true,
@@ -359,21 +1452,65 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["content"],
-                "properties": { "content": { "type": "string", "example": "Offer 10% annual discount if they ask." } }
+                "required": [
+                  "note"
+                ],
+                "properties": {
+                  "note": {
+                    "type": "string",
+                    "description": "Private Whisper Note text (visible only to your team and AI Co-Pilot)"
+                  }
+                }
+              },
+              "example": {
+                "note": "Offer 10% annual discount if they ask about pricing."
               }
             }
           }
         },
-        "responses": { "201": { "description": "Whisper note saved" } }
+        "responses": {
+          "201": {
+            "description": "Whisper note added",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "success": true,
+                    "message": {
+                      "id": "msg_note_1",
+                      "conversationId": "conv_123",
+                      "direction": "OUTBOUND",
+                      "content": "Offer 10% annual discount if they ask about pricing.",
+                      "messageType": "INTERNAL_NOTE",
+                      "sentAt": "2026-04-10T14:25:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/conversations/{id}/close-deal": {
       "post": {
-        "tags": ["Conversations"],
+        "tags": [
+          "Conversations"
+        ],
         "summary": "Close deal as Won",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "requestBody": {
           "required": false,
@@ -382,19 +1519,47 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "dealValue": { "type": "number", "example": 1500 },
-                  "notes": { "type": "string", "example": "Annual coaching package" }
+                  "dealValue": {
+                    "type": "number",
+                    "example": 1500
+                  },
+                  "notes": {
+                    "type": "string",
+                    "example": "Annual coaching package"
+                  }
                 }
               }
             }
           }
         },
-        "responses": { "200": { "description": "Deal closed as Won" } }
+        "responses": {
+          "200": {
+            "description": "Deal closed as Won",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "success": true,
+                    "dealValue": 2500,
+                    "status": "Closed Won",
+                    "notes": "Signed annual plan"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/messages/send": {
       "post": {
-        "tags": ["Messages"],
+        "tags": [
+          "Messages"
+        ],
         "summary": "Send Instagram DM",
         "requestBody": {
           "required": true,
@@ -402,25 +1567,65 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["contactId", "text"],
+                "required": [
+                  "contactId",
+                  "text"
+                ],
                 "properties": {
-                  "contactId": { "type": "string" },
-                  "text": { "type": "string" },
-                  "mediaUrl": { "type": "string" }
+                  "contactId": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "mediaUrl": {
+                    "type": "string"
+                  }
                 }
               }
             }
           }
         },
-        "responses": { "200": { "description": "Message queued/sent" } }
+        "responses": {
+          "200": {
+            "description": "DM sent",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "message_id": "msg_out_1",
+                    "conversation_id": "conv_123",
+                    "contact_id": "cm3abc123contact",
+                    "ig_username": "sarah_coach",
+                    "text": "Hey Sarah! Here is the link.",
+                    "sent_at": "2026-04-10T14:30:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/automations/{id}/trigger": {
       "post": {
-        "tags": ["Automations"],
+        "tags": [
+          "Automations"
+        ],
         "summary": "Trigger automation flow",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "requestBody": {
           "required": true,
@@ -429,33 +1634,117 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "contactId": { "type": "string" },
-                  "username": { "type": "string" },
-                  "variables": { "type": "object" }
+                  "contactId": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "variables": {
+                    "type": "object"
+                  }
                 }
               }
             }
           }
         },
-        "responses": { "200": { "description": "Automation triggered" } }
+        "responses": {
+          "200": {
+            "description": "Automation triggered",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "automation_id": "auto_1",
+                    "automation_name": "Reel Comment Funnel",
+                    "contact_id": "cm3abc123contact",
+                    "ig_username": "sarah_coach",
+                    "execution_id": "exec_99",
+                    "status": "dispatched"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/automations/{id}/executions": {
       "get": {
-        "tags": ["Automations"],
+        "tags": [
+          "Automations"
+        ],
         "summary": "List automation executions",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of execution runs to return (default 25, max 100)",
+            "schema": {
+              "type": "integer",
+              "default": 25,
+              "maximum": 100
+            }
+          }
         ],
-        "responses": { "200": { "description": "Execution history" } }
+        "responses": {
+          "200": {
+            "description": "Automation execution runs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": [
+                    {
+                      "id": "exec_99",
+                      "automation_id": "auto_1",
+                      "instagram_user_id": "17841400000000001",
+                      "conversation_id": "conv_123",
+                      "status": "COMPLETED",
+                      "current_node_id": "node_end",
+                      "started_at": "2026-04-10T14:19:00.000Z",
+                      "completed_at": "2026-04-10T14:19:05.000Z",
+                      "error": null
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/automations/{id}": {
       "patch": {
-        "tags": ["Automations"],
+        "tags": [
+          "Automations"
+        ],
         "summary": "Update automation status or name",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "requestBody": {
           "required": true,
@@ -464,24 +1753,88 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "name": { "type": "string" },
-                  "status": { "type": "string", "enum": ["LIVE", "PAUSED", "DRAFT"] }
+                  "isActive": {
+                    "type": "boolean",
+                    "description": "Enable or pause the automation flow"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "New name for the automation flow"
+                  }
                 }
+              },
+              "example": {
+                "isActive": true,
+                "name": "Reel Comment Funnel"
               }
             }
           }
         },
-        "responses": { "200": { "description": "Automation updated" } }
+        "responses": {
+          "200": {
+            "description": "Automation updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "id": "auto_1",
+                    "name": "Reel Comment Funnel",
+                    "is_active": true,
+                    "updated_at": "2026-04-10T14:35:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/audience-lists": {
       "get": {
-        "tags": ["Audience Lists"],
+        "tags": [
+          "Audience Lists"
+        ],
         "summary": "List audience lists",
-        "responses": { "200": { "description": "Audience lists with contact counts" } }
+        "responses": {
+          "200": {
+            "description": "Audience lists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": [
+                    {
+                      "id": "list_1",
+                      "companyId": "cmp_123",
+                      "name": "Webinar Leads",
+                      "description": "Captured from Reel comments",
+                      "color": "#2563EB",
+                      "isPinned": true,
+                      "pinnedOrder": 0,
+                      "totalContacts": 312,
+                      "emailCount": 298,
+                      "phoneCount": 84,
+                      "createdAt": "2026-02-01T10:00:00.000Z",
+                      "updatedAt": "2026-04-10T12:00:00.000Z"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
       },
       "post": {
-        "tags": ["Audience Lists"],
+        "tags": [
+          "Audience Lists"
+        ],
         "summary": "Create audience list",
         "requestBody": {
           "required": true,
@@ -489,39 +1842,180 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["name"],
+                "required": [
+                  "name"
+                ],
                 "properties": {
-                  "name": { "type": "string" },
-                  "description": { "type": "string" },
-                  "color": { "type": "string", "example": "#2563EB" }
+                  "name": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "color": {
+                    "type": "string",
+                    "example": "#2563EB"
+                  }
                 }
               }
             }
           }
         },
-        "responses": { "201": { "description": "Audience list created" } }
+        "responses": {
+          "201": {
+            "description": "Audience list created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "id": "list_2",
+                    "companyId": "cmp_123",
+                    "name": "VIP Buyers",
+                    "description": "High-budget leads",
+                    "color": "#10B981",
+                    "isPinned": false,
+                    "pinnedOrder": null,
+                    "createdAt": "2026-04-10T14:40:00.000Z",
+                    "updatedAt": "2026-04-10T14:40:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/audience-lists/{id}/contacts": {
       "get": {
-        "tags": ["Audience Lists"],
+        "tags": [
+          "Audience Lists"
+        ],
         "summary": "Query contacts in audience list",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } },
-          { "name": "channelFilter", "in": "query", "schema": { "type": "string", "enum": ["all", "email", "phone", "both"] } },
-          { "name": "search", "in": "query", "schema": { "type": "string" } },
-          { "name": "page", "in": "query", "schema": { "type": "integer", "default": 1 } },
-          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 25 } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "channelFilter",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "email",
+                "phone",
+                "both"
+              ]
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 25
+            }
+          },
+          {
+            "name": "minScore",
+            "in": "query",
+            "required": false,
+            "description": "Minimum AI qualification score (0-100)",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "maxScore",
+            "in": "query",
+            "required": false,
+            "description": "Maximum AI qualification score (0-100)",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
         ],
-        "responses": { "200": { "description": "Filtered audience contacts" } }
+        "responses": {
+          "200": {
+            "description": "Contacts in audience list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "audience_list": {
+                    "id": "list_1",
+                    "name": "Webinar Leads",
+                    "color": "#2563EB",
+                    "description": "Captured from Reel comments"
+                  },
+                  "data": [
+                    {
+                      "id": "cm3abc123contact",
+                      "username": "sarah_coach",
+                      "primaryEmail": "sarah@example.com",
+                      "primaryPhone": "+14155552671",
+                      "source": "AUTOMATION",
+                      "createdAt": "2026-04-01T09:15:00.000Z"
+                    }
+                  ],
+                  "pagination": {
+                    "page": 1,
+                    "limit": 25,
+                    "total": 312
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/audience-lists/{id}/assign": {
       "post": {
-        "tags": ["Audience Lists"],
+        "tags": [
+          "Audience Lists"
+        ],
         "summary": "Bulk assign contacts to list",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "requestBody": {
           "required": true,
@@ -529,95 +2023,498 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["contactIds"],
-                "properties": { "contactIds": { "type": "array", "items": { "type": "string" } } }
+                "required": [
+                  "contactIds"
+                ],
+                "properties": {
+                  "contactIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
               }
             }
           }
         },
-        "responses": { "200": { "description": "Contacts assigned" } }
+        "responses": {
+          "200": {
+            "description": "Contacts assigned to list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "message": "Assigned 2 contacts",
+                  "data": {
+                    "audience_list_id": "list_1",
+                    "assigned_count": 2
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/audience-lists/{id}": {
       "delete": {
-        "tags": ["Audience Lists"],
+        "tags": [
+          "Audience Lists"
+        ],
         "summary": "Delete audience list",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
-        "responses": { "200": { "description": "List deleted" } }
+        "responses": {
+          "200": {
+            "description": "Audience list deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "message": "Audience list deleted successfully"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/bio-links": {
       "get": {
-        "tags": ["Bio Links"],
+        "tags": [
+          "Bio Links"
+        ],
         "summary": "Get Bio Link page",
-        "responses": { "200": { "description": "Bio Link page config" } }
+        "responses": {
+          "200": {
+            "description": "Bio Link page settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "id": "bio_1",
+                    "slug": "sarah",
+                    "displayName": "Sarah Jenkins",
+                    "bio": "Helping creators scale on Instagram",
+                    "isPublished": true,
+                    "links": [],
+                    "products": [],
+                    "faqs": []
+                  }
+                }
+              }
+            }
+          }
+        }
       },
       "patch": {
-        "tags": ["Bio Links"],
+        "tags": [
+          "Bio Links"
+        ],
         "summary": "Update Bio Link page",
-        "responses": { "200": { "description": "Updated Bio Link page" } }
+        "responses": {
+          "200": {
+            "description": "Bio Link page updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "id": "bio_1",
+                    "slug": "sarah",
+                    "displayName": "Sarah Jenkins",
+                    "bio": "Helping creators scale on Instagram",
+                    "isPublished": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "displayName": {
+                    "type": "string",
+                    "description": "Public display name on your Bio Link page"
+                  },
+                  "bio": {
+                    "type": "string",
+                    "description": "Short bio description"
+                  },
+                  "location": {
+                    "type": "string",
+                    "description": "Location shown under your profile"
+                  },
+                  "isPublished": {
+                    "type": "boolean",
+                    "description": "Whether the Bio Link page is live"
+                  }
+                }
+              },
+              "example": {
+                "displayName": "Sarah Jenkins",
+                "bio": "Helping creators scale on Instagram",
+                "isPublished": true
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/bio-links/links": {
       "get": {
-        "tags": ["Bio Links"],
+        "tags": [
+          "Bio Links"
+        ],
         "summary": "List Bio Link buttons",
-        "responses": { "200": { "description": "Custom links" } }
+        "responses": {
+          "200": {
+            "description": "Bio Link buttons",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": [
+                    {
+                      "id": "lnk_1",
+                      "bioPageId": "bio_1",
+                      "title": "Book a Strategy Call",
+                      "url": "https://cal.com/sarah/demo",
+                      "linkType": "standard",
+                      "isActive": true,
+                      "clicksCount": 184
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
       },
       "post": {
-        "tags": ["Bio Links"],
+        "tags": [
+          "Bio Links"
+        ],
         "summary": "Add Bio Link button",
-        "responses": { "201": { "description": "Link added" } }
+        "responses": {
+          "201": {
+            "description": "Bio Link created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "id": "lnk_2",
+                    "bioPageId": "bio_1",
+                    "title": "Book a Strategy Call",
+                    "url": "https://cal.com/sarah/demo",
+                    "isActive": true,
+                    "clicksCount": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "title",
+                  "url"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "description": "Button title"
+                  },
+                  "url": {
+                    "type": "string",
+                    "description": "Destination URL"
+                  },
+                  "subtitle": {
+                    "type": "string",
+                    "description": "Optional subtitle text"
+                  },
+                  "isActive": {
+                    "type": "boolean",
+                    "description": "Whether the link is visible"
+                  }
+                }
+              },
+              "example": {
+                "title": "Book a Strategy Call",
+                "url": "https://cal.com/sarah/demo",
+                "isActive": true
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/bio-links/links/{linkId}": {
       "delete": {
-        "tags": ["Bio Links"],
+        "tags": [
+          "Bio Links"
+        ],
         "summary": "Delete Bio Link button",
         "parameters": [
-          { "name": "linkId", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "linkId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
-        "responses": { "200": { "description": "Link removed" } }
+        "responses": {
+          "200": {
+            "description": "Bio Link deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "message": "Bio link deleted"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/bio-links/products": {
       "get": {
-        "tags": ["Bio Links"],
+        "tags": [
+          "Bio Links"
+        ],
         "summary": "List Bio Link products",
-        "responses": { "200": { "description": "Products list" } }
+        "responses": {
+          "200": {
+            "description": "Bio Link product cards",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": [
+                    {
+                      "id": "prod_1",
+                      "bioPageId": "bio_1",
+                      "title": "Creator Growth Playbook",
+                      "price": "$49",
+                      "url": "https://pay.example.com/playbook",
+                      "isActive": true,
+                      "clicksCount": 92
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/bio-links/leads": {
       "get": {
-        "tags": ["Bio Links"],
+        "tags": [
+          "Bio Links"
+        ],
         "summary": "List Bio Link captured leads",
-        "responses": { "200": { "description": "Captured leads" } }
+        "responses": {
+          "200": {
+            "description": "Bio Link captured leads",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": [
+                    {
+                      "id": "blead_1",
+                      "bioPageId": "bio_1",
+                      "name": "Alex",
+                      "email": "alex@example.com",
+                      "phone": "+14155550199",
+                      "tag": "bio-link-lead",
+                      "createdAt": "2026-04-10T11:00:00.000Z"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/bio-links/analytics": {
       "get": {
-        "tags": ["Bio Links"],
+        "tags": [
+          "Bio Links"
+        ],
         "summary": "Get Bio Link analytics",
-        "responses": { "200": { "description": "Impressions, clicks, conversions" } }
+        "responses": {
+          "200": {
+            "description": "Bio Link analytics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "days": 30,
+                    "page_views": 4820,
+                    "link_clicks": 1190,
+                    "leads_captured": 214
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "description": "Lookback window in days (1-365, default 30)",
+            "schema": {
+              "type": "integer",
+              "default": 30,
+              "minimum": 1,
+              "maximum": 365
+            }
+          }
+        ]
       }
     },
     "/api/v1/posts": {
       "get": {
-        "tags": ["Posts"],
+        "tags": [
+          "Posts"
+        ],
         "summary": "List scheduled posts",
         "parameters": [
-          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["SCHEDULED", "PUBLISHED", "FAILED", "ALL"] } },
-          { "name": "startDate", "in": "query", "schema": { "type": "string" } },
-          { "name": "endDate", "in": "query", "schema": { "type": "string" } }
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SCHEDULED",
+                "PUBLISHED",
+                "FAILED",
+                "ALL"
+              ]
+            }
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "accountId",
+            "in": "query",
+            "required": false,
+            "description": "Filter scheduled posts by connected Instagram account ID",
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
-        "responses": { "200": { "description": "Scheduled posts" } }
+        "responses": {
+          "200": {
+            "description": "Scheduled Instagram posts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "posts": [
+                      {
+                        "id": "post_1",
+                        "mediaType": "REEL",
+                        "caption": "Comment PRICE to get our template",
+                        "status": "SCHEDULED",
+                        "scheduledFor": "2026-04-15T16:00:00.000Z",
+                        "instagramAccount": {
+                          "id": "ig_acc_1",
+                          "username": "acmegrowth",
+                          "profilePictureUrl": "https://cdn.example.com/avatar.jpg"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/posts/schedule": {
       "post": {
-        "tags": ["Posts"],
+        "tags": [
+          "Posts"
+        ],
         "summary": "Schedule Instagram post",
         "requestBody": {
           "required": true,
@@ -625,101 +2522,657 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["mediaUrls", "caption", "scheduledAt"],
+                "required": [
+                  "mediaUrls",
+                  "caption",
+                  "scheduledAt"
+                ],
                 "properties": {
-                  "mediaUrls": { "type": "array", "items": { "type": "string" } },
-                  "caption": { "type": "string" },
-                  "scheduledAt": { "type": "string", "format": "date-time" },
-                  "mediaType": { "type": "string", "enum": ["IMAGE", "REEL", "CAROUSEL", "STORY"], "default": "IMAGE" },
-                  "accountId": { "type": "string" }
+                  "mediaUrls": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "caption": {
+                    "type": "string"
+                  },
+                  "scheduledAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "mediaType": {
+                    "type": "string",
+                    "enum": [
+                      "IMAGE",
+                      "REEL",
+                      "CAROUSEL",
+                      "STORY"
+                    ],
+                    "default": "IMAGE"
+                  },
+                  "accountId": {
+                    "type": "string"
+                  }
                 }
               }
             }
           }
         },
-        "responses": { "201": { "description": "Post scheduled" } }
+        "responses": {
+          "201": {
+            "description": "Post scheduled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "success": true,
+                    "post": {
+                      "id": "post_2",
+                      "mediaType": "IMAGE",
+                      "caption": "New case study live",
+                      "status": "SCHEDULED",
+                      "scheduledFor": "2026-04-16T15:00:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/posts/{id}": {
       "delete": {
-        "tags": ["Posts"],
+        "tags": [
+          "Posts"
+        ],
         "summary": "Cancel scheduled post",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
-        "responses": { "200": { "description": "Scheduled post cancelled" } }
+        "responses": {
+          "200": {
+            "description": "Scheduled post cancelled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "message": "Scheduled post cancelled successfully"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/instagram/media": {
       "get": {
-        "tags": ["Instagram"],
+        "tags": [
+          "Instagram"
+        ],
         "summary": "List recent Instagram media",
-        "responses": { "200": { "description": "Posts and Reels" } }
+        "responses": {
+          "200": {
+            "description": "Instagram media list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "data": [
+                      {
+                        "id": "17900000001",
+                        "caption": "How we scale DMs",
+                        "media_type": "VIDEO",
+                        "permalink": "https://www.instagram.com/p/abc123/",
+                        "timestamp": "2026-04-08T18:00:00+0000",
+                        "isAutomated": true,
+                        "automation": {
+                          "id": "auto_1",
+                          "name": "Reel Comment Funnel",
+                          "triggerType": "COMMENT",
+                          "isActive": true
+                        }
+                      }
+                    ],
+                    "paging": {},
+                    "cached": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "query",
+            "required": false,
+            "description": "Connected Instagram account ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
       }
     },
     "/api/v1/instagram/story-mentions": {
       "get": {
-        "tags": ["Instagram"],
+        "tags": [
+          "Instagram"
+        ],
         "summary": "List Story mentions",
-        "responses": { "200": { "description": "Story mentions" } }
+        "responses": {
+          "200": {
+            "description": "Archived Story mentions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "mentions": [
+                      {
+                        "id": "sm_1",
+                        "senderUsername": "creator_mike",
+                        "followersCount": 8400,
+                        "promoCode": "VIP12H",
+                        "status": "PENDING",
+                        "expiresAt": "2026-04-11T10:00:00.000Z",
+                        "instagramAccount": {
+                          "id": "ig_acc_1",
+                          "username": "acmegrowth",
+                          "profilePictureUrl": "https://cdn.example.com/avatar.jpg"
+                        }
+                      }
+                    ],
+                    "total": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "query",
+            "required": false,
+            "description": "Filter by connected Instagram account ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "Filter by repost status (PENDING, REPOSTED, DISMISSED)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
       }
     },
     "/api/v1/instagram/icebreakers": {
       "get": {
-        "tags": ["Instagram"],
+        "tags": [
+          "Instagram"
+        ],
         "summary": "Get DM icebreakers",
-        "responses": { "200": { "description": "Current icebreakers" } }
+        "responses": {
+          "200": {
+            "description": "Configured DM Icebreakers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "account": {
+                      "id": "ig_acc_1",
+                      "username": "acmegrowth"
+                    },
+                    "icebreakers": [
+                      {
+                        "question": "How does pricing work?",
+                        "payload": "PRICING",
+                        "automationId": "auto_1"
+                      }
+                    ],
+                    "liveMetaIcebreakers": [],
+                    "metaSynced": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "query",
+            "required": false,
+            "description": "Connected Instagram account ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
       },
       "post": {
-        "tags": ["Instagram"],
+        "tags": [
+          "Instagram"
+        ],
         "summary": "Update DM icebreakers",
-        "responses": { "200": { "description": "Icebreakers updated" } }
+        "responses": {
+          "200": {
+            "description": "Icebreakers saved and synced",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "success": true,
+                    "icebreakers": [
+                      {
+                        "question": "How does pricing work?",
+                        "payload": "PRICING"
+                      }
+                    ],
+                    "metaSynced": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "icebreakers"
+                ],
+                "properties": {
+                  "accountId": {
+                    "type": "string",
+                    "description": "Optional connected Instagram account ID"
+                  },
+                  "icebreakers": {
+                    "type": "array",
+                    "description": "Up to 4 Icebreaker FAQ prompts (max 80 chars each)",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "question",
+                        "payload"
+                      ],
+                      "properties": {
+                        "question": {
+                          "type": "string",
+                          "example": "How does pricing work?"
+                        },
+                        "payload": {
+                          "type": "string",
+                          "example": "PRICING"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "example": {
+                "icebreakers": [
+                  {
+                    "question": "How does pricing work?",
+                    "payload": "PRICING"
+                  },
+                  {
+                    "question": "Book a free demo",
+                    "payload": "DEMO"
+                  }
+                ]
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/analytics/overview": {
       "get": {
-        "tags": ["Analytics"],
+        "tags": [
+          "Analytics"
+        ],
         "summary": "Get analytics overview",
-        "responses": { "200": { "description": "Workspace overview metrics" } }
+        "responses": {
+          "200": {
+            "description": "Workspace analytics overview",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "totalConversations": 412,
+                    "totalMessages": 2890,
+                    "outboundMessages": 1520,
+                    "inboundMessages": 1370,
+                    "totalLeads": 318,
+                    "qualifiedLeads": 124,
+                    "qualificationRate": 39,
+                    "dmsSent": 1520,
+                    "replyRate": 64.2,
+                    "followersGained": 89,
+                    "dealsClosedCount": 19,
+                    "totalRevenue": 28500,
+                    "averageDealSize": 1500,
+                    "period": "30d"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "description": "Lookback window in days (1-365, default 30)",
+            "schema": {
+              "type": "integer",
+              "default": 30,
+              "minimum": 1,
+              "maximum": 365
+            }
+          }
+        ]
       }
     },
     "/api/v1/analytics/funnel": {
       "get": {
-        "tags": ["Analytics"],
+        "tags": [
+          "Analytics"
+        ],
         "summary": "Get sales funnel counts",
-        "responses": { "200": { "description": "Funnel stage distribution" } }
+        "responses": {
+          "200": {
+            "description": "Sales funnel conversion breakdown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "stages": {
+                      "New": {
+                        "count": 140,
+                        "percentage": 100,
+                        "conversionRate": 100
+                      },
+                      "Qualified": {
+                        "count": 72,
+                        "percentage": 51.4,
+                        "conversionRate": 51.4
+                      },
+                      "Closed Won": {
+                        "count": 19,
+                        "percentage": 13.6,
+                        "conversionRate": 26.4
+                      }
+                    },
+                    "dropOffPoints": [
+                      {
+                        "fromStage": "New",
+                        "toStage": "Qualified",
+                        "dropOffRate": 48.6,
+                        "count": 68
+                      }
+                    ],
+                    "pipelineStages": [
+                      {
+                        "id": "st_1",
+                        "name": "New",
+                        "count": 140,
+                        "percentage": 100,
+                        "color": "#64748B"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "description": "Lookback window in days (1-365, default 30)",
+            "schema": {
+              "type": "integer",
+              "default": 30,
+              "minimum": 1,
+              "maximum": 365
+            }
+          }
+        ]
       }
     },
     "/api/v1/webhooks": {
       "get": {
-        "tags": ["Webhooks"],
+        "tags": [
+          "Webhooks"
+        ],
         "summary": "List outbound webhooks",
-        "responses": { "200": { "description": "Registered webhooks" } }
+        "responses": {
+          "200": {
+            "description": "Configured outbound webhooks",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": [
+                    {
+                      "id": "wh_1",
+                      "url": "https://hooks.example.com/instance",
+                      "description": "Sync qualified leads",
+                      "events": [
+                        "lead.qualified",
+                        "contact.info_captured"
+                      ],
+                      "isActive": true,
+                      "displaySecret": "whsec_...9f2a",
+                      "lastTriggeredAt": "2026-04-10T12:00:00.000Z",
+                      "createdAt": "2026-02-01T10:00:00.000Z"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
       },
       "post": {
-        "tags": ["Webhooks"],
+        "tags": [
+          "Webhooks"
+        ],
         "summary": "Create outbound webhook",
-        "responses": { "201": { "description": "Webhook created with signing secret" } }
+        "responses": {
+          "201": {
+            "description": "Webhook created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "id": "wh_2",
+                    "url": "https://hooks.example.com/instance",
+                    "description": "Sync qualified leads to CRM",
+                    "events": [
+                      "lead.qualified",
+                      "contact.info_captured"
+                    ],
+                    "secret": "whsec_live_secret_shown_once",
+                    "isActive": true,
+                    "createdAt": "2026-04-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "url"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "description": "HTTPS endpoint URL to receive webhook events"
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Optional label for this webhook"
+                  },
+                  "events": {
+                    "type": "array",
+                    "description": "List of event names to subscribe to",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "example": {
+                "url": "https://hooks.example.com/instance",
+                "description": "Sync qualified leads to CRM",
+                "events": [
+                  "lead.qualified",
+                  "contact.info_captured"
+                ]
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/webhooks/{id}/test": {
       "post": {
-        "tags": ["Webhooks"],
+        "tags": [
+          "Webhooks"
+        ],
         "summary": "Send test webhook ping",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
-        "responses": { "200": { "description": "Test ping dispatched" } }
+        "responses": {
+          "200": {
+            "description": "Webhook test ping result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "success": true,
+                    "statusCode": 200,
+                    "latencyMs": 142,
+                    "message": "Test ping delivered successfully"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/webhooks/{id}": {
       "delete": {
-        "tags": ["Webhooks"],
+        "tags": [
+          "Webhooks"
+        ],
         "summary": "Delete outbound webhook",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
-        "responses": { "200": { "description": "Webhook deleted" } }
+        "responses": {
+          "200": {
+            "description": "Webhook deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": "success",
+                  "message": "Webhook endpoint deleted successfully"
+                }
+              }
+            }
+          }
+        }
       }
     }
   }
