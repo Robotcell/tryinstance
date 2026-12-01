@@ -177,6 +177,16 @@ Add these variables to `.env` when you are ready to connect Instagram, upload me
   ```env
   CRON_SECRET="your-cron-secret"
   ```
+- **Meta Instagram Rate Limits and Pacing Controls (Pre-tuned in `.env.example`)**: Built-in token-bucket limits and thread pacing matching official Meta Graph API rules. Leave the defaults as-is unless your Meta app tier increases (see [Safety & Anti-Ban](/safety)):
+  ```env
+  META_SEND_RATE_LIMIT_PER_SEC=100
+  META_MEDIA_RATE_LIMIT_PER_SEC=10
+  META_PRIVATE_REPLY_RATE_LIMIT_PER_HOUR=750
+  META_LIVE_COMMENT_RATE_LIMIT_PER_SEC=100
+  META_THREAD_PACING_MIN_INTERVAL_SEC=1.0
+  META_COMMENT_REPLY_RATE_LIMIT_PER_HOUR=60
+  META_CONVERSATION_RATE_LIMIT_PER_SEC=2
+  ```
 
 ---
 
