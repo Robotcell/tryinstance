@@ -1,6 +1,6 @@
 ---
-title: "Meta App Review & Live Mode"
-description: "Step-by-step guide for Meta App Review, Business Verification, Advanced Access for all 4 Instagram permissions, Data Handling, and Live Mode."
+title: "Meta App Review"
+description: "Step-by-step guide for Meta App Review, Business Verification, Advanced Access for Instagram permissions, Data Handling, and Live Mode."
 ---
 
 When moving your Instagram app from Development Mode to Live Mode, Meta requires you to submit your permissions for **Meta App Review** to obtain **Advanced Access**.
@@ -30,9 +30,9 @@ In Development Mode, webhooks and automations only run for Instagram Testers. On
 
 ---
 
-## 2. Select the 4 Required Permissions
+## 2. Select the Required Permissions
 
-Under **Instagram -> API setup with Instagram Business login -> App Review for Instagram**, request **Advanced Access** for these **4 permissions** used by Instance:
+Under **Instagram -> API setup with Instagram Business login -> App Review for Instagram**, request **Advanced Access** for these permissions used by Instance:
 
 | Permission | Required? | How Instance Uses It |
 | :--- | :--- | :--- |
@@ -40,13 +40,14 @@ Under **Instagram -> API setup with Instagram Business login -> App Review for I
 | **`instagram_business_manage_messages`** | **Yes** | Ingests DMs, Story mentions/replies/reactions, and icebreakers; sends automated DMs, AI replies, and Sales Chat messages. |
 | **`instagram_business_manage_comments`** | **Yes** | Ingests post, Reel, and Live comments; sends automated public replies, likes comments, and hides spam/toxic comments. |
 | **`instagram_business_content_publish`** | **Yes** | Publishes scheduled Photos, Reels, Carousels, and Stories from the Content Scheduler (`Dashboard -> Posting`). |
+| **`human_agent`** | **Yes (for 7-day replies)** | Lets human sales reps reply in Sales Chat between 24 hours and 7 days after a lead's last message using Meta's `HUMAN_AGENT` tag. |
 | **Facebook Page Permissions** | **No** | Leave unchecked. Instance uses Instagram Business Login directly. |
 
 ---
 
 ## 3. Allow Usage Templates (Copy-Paste Ready)
 
-For each of the 4 permissions, Meta asks how you use the permission, how it adds value, why it is necessary, and a screencast walkthrough.
+For each permission, Meta asks how you use it, how it adds value, why it is necessary, and a screencast walkthrough.
 
 ### Permission 1: `instagram_business_basic`
 
@@ -75,6 +76,13 @@ For each of the 4 permissions, Meta asks how you use the permission, how it adds
 > "We use `instagram_business_content_publish` in our Content Scheduler (`Dashboard -> Posting`) so authenticated workspace owners can schedule and publish Photos, Reels, Carousels, and Stories directly to their connected Instagram Business or Creator account.  
 > **Value for users:** Teams can plan their content calendar, preview posts, and link scheduled posts directly to Comment-to-DM automations in one workspace.  
 > **Why it is necessary:** Automated publishing of user-approved scheduled media requires `instagram_business_content_publish`."
+
+### Permission 5: `human_agent` (7-Day Human Reply)
+
+> **How we use this permission:**  
+> "We use the `human_agent` feature only inside our manual Sales Chat inbox (`Dashboard -> Sales Chat`) when a human sales rep replies to a customer between 24 hours and 7 days after the customer's last message. Automated bots and AI sequences never use `human_agent` and stay strictly within the 24-hour standard window.  
+> **Value for users:** Sales teams can answer follow-up questions, resolve support issues, and close deals with leads who take more than a day to respond, without losing the conversation.  
+> **Why it is necessary:** Without `human_agent`, human reps cannot reply in Sales Chat once 24 hours pass after a customer's message."
 
 ---
 
