@@ -4,7 +4,7 @@
 
 **The open source alternative to Manychat designed for AI: Instagram DM automation, shared inbox, and CRM you actually own.**
 
-[**Docs**](https://tryinstance.vercel.app/docs) &nbsp;·&nbsp; [**Docker Quickstart**](https://tryinstance.vercel.app/docs/docker) &nbsp;·&nbsp; [**API Reference**](https://tryinstance.vercel.app/docs/api-reference/introduction) &nbsp;·&nbsp; [**MCP Server**](https://tryinstance.vercel.app/docs/mcp/overview)
+[**Docs**](https://tryinstance.vercel.app/docs) &nbsp;·&nbsp; [**Docker Quickstart**](https://tryinstance.vercel.app/docs/docker) &nbsp;·&nbsp; [**API Reference**](https://tryinstance.vercel.app/docs/api-reference/introduction) &nbsp;·&nbsp; [**MCP Server**](https://tryinstance.vercel.app/docs/mcp/overview) &nbsp;·&nbsp; [**Pricing & Custom Hosting**](https://tryinstance.vercel.app/pricing)
 
 Turn every comment, Story mention, and DM into a real sales conversation. AI handles the replies, qualifies leads, and books calls while your team stays in control, all on your own server.
 
@@ -112,6 +112,12 @@ Browse the **[instance mcp](https://www.npmjs.com/package/instance-mcp)**
 ## Built-In Instagram Safety
 
 Instance is built around Meta's official messaging rules so your account stays safe as volume grows. Automated replies respect Instagram's 24-hour messaging window while giving human reps up to 7 days to follow up in Sales Chat. Replies are paced naturally with rate limits and randomized delays, the bot pauses automatically for 30 minutes whenever you reply manually from your phone, and spam comments are hidden before any DM goes out.
+
+---
+
+## Managed Hosting, Custom Branding & Commercial Licensing
+
+Want us to deploy and manage Instance on your server for your team, or launch a 100% white-label version under your own brand with a commercial license? Check out [Pricing & Custom Licensing](https://tryinstance.vercel.app/pricing).
 
 ---
 
