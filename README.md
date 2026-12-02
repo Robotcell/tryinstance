@@ -2,7 +2,7 @@
 
 # Instance
 
-**The open-source ManyChat alternative for AI agents: Instagram DM automation, shared inbox, and CRM you actually own.**
+**The open source alternative to Manychat designed for AI: Instagram DM automation, shared inbox, and CRM you actually own.**
 
 [**Docs**](https://tryinstance.vercel.app/docs) &nbsp;·&nbsp; [**Docker Quickstart**](https://tryinstance.vercel.app/docs/docker) &nbsp;·&nbsp; [**API Reference**](https://tryinstance.vercel.app/docs/api-reference/introduction) &nbsp;·&nbsp; [**MCP Server**](https://tryinstance.vercel.app/docs/mcp/overview)
 
