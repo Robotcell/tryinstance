@@ -232,14 +232,14 @@
       "keywords": "instance, open source, instagram automation, ai sales crm, manychat alternative, instagram dm automation, instance-mcp",
       "og:site_name": "Instance",
       "twitter:card": "summary_large_image",
-      "og:image": "https://www.instance.sale/web-app-manifest-192x192.png"
+      "og:image": "https://tryinstance.vercel.app/icon.svg"
     },
     "organization": {
       "id": "https://tryinstance.vercel.app/#organization",
       "name": "Instance",
       "legalName": "Instance",
       "url": "https://tryinstance.vercel.app",
-      "logo": "https://www.instance.sale/web-app-manifest-192x192.png",
+      "logo": "https://tryinstance.vercel.app/icon.svg",
       "sameAs": [
         "https://github.com/sumamakhan761/tryinstance"
       ]
