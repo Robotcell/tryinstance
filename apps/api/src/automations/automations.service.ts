@@ -641,8 +641,23 @@ RULES & ARCHITECTURAL SCHEMA:
         id,
         folder: { instagramAccount: { companyId: userCompanyId } },
       },
+      include: { folder: { select: { instagramAccountId: true } } },
     });
     if (!automation) throw new NotFoundException('Automation not found');
+
+    // A scheduled post may only be linked when it belongs to this company and to
+    // the same Instagram account as the automation. Check before any write.
+    if (dto.scheduledPostId) {
+      const scheduledPost = await this.prisma.instagramScheduledPost.findFirst({
+        where: {
+          id: dto.scheduledPostId,
+          companyId: userCompanyId,
+          instagramAccountId: automation.folder.instagramAccountId,
+        },
+        select: { id: true },
+      });
+      if (!scheduledPost) throw new NotFoundException('Scheduled post not found');
+    }
 
     const updateData: any = {
       ...(dto.name && { name: dto.name }),
