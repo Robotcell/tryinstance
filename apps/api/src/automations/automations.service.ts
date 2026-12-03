@@ -692,7 +692,7 @@ RULES & ARCHITECTURAL SCHEMA:
       } else {
         // Unlink any scheduled post linked to this automation
         await this.prisma.instagramScheduledPost.updateMany({
-          where: { automationRuleId: id },
+          where: { automationRuleId: id, companyId: userCompanyId },
           data: { automationRuleId: null },
         }).catch(() => null);
       }
