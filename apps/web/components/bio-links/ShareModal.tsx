@@ -15,6 +15,8 @@ import {
   QrCode,
 } from 'lucide-react';
 import QRCode from 'qrcode';
+import { useBioLinkErrorMessages } from './useBioLinkErrorMessages';
+import { toast } from '@/lib/toast';
 
 interface ShareModalProps {
   isOpen: boolean;
@@ -32,6 +34,7 @@ const QR_COLORS = [
 ];
 
 export default function ShareModal({ isOpen, onClose, slug, locale: propLocale }: ShareModalProps) {
+  const { copyLink, exportSvg } = useBioLinkErrorMessages();
   const [copied, setCopied] = useState(false);
   const [qrColor, setQrColor] = useState('#18181b');
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
@@ -125,7 +128,7 @@ export default function ShareModal({ isOpen, onClose, slug, locale: propLocale }
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // fallback
+      toast.error(copyLink);
     }
   };
 
@@ -182,6 +185,7 @@ export default function ShareModal({ isOpen, onClose, slug, locale: propLocale }
       URL.revokeObjectURL(url);
     } catch (err) {
       console.error('Failed to export SVG QR code:', err);
+      toast.error(exportSvg);
     }
   };
 

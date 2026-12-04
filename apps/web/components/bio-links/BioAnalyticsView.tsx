@@ -19,6 +19,8 @@ import {
   Tooltip,
   CartesianGrid,
 } from 'recharts';
+import { useBioLinkErrorMessages } from './useBioLinkErrorMessages';
+import { toast } from '@/lib/toast';
 import { SocialIcon } from './SocialIcon';
 import { SOCIAL_PLATFORMS } from './social-platforms';
 
@@ -67,28 +69,27 @@ interface AnalyticsData {
 }
 
 export default function BioAnalyticsView() {
+  const { loadAnalytics } = useBioLinkErrorMessages();
   const [timeRange, setTimeRange] = useState<'today' | '7d' | '30d' | '90d' | 'all'>('30d');
   const [data, setData] = useState<AnalyticsData | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const fetchAnalytics = async (range: string) => {
-    setLoading(true);
-    try {
-      const res = await fetch(`/api/bio-links/analytics?timeRange=${range}`);
-      if (res.ok) {
-        const json = await res.json();
-        setData(json);
-      }
-    } catch (err) {
-      console.error('Failed to load bio-links analytics:', err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
-    fetchAnalytics(timeRange);
-  }, [timeRange]);
+    const fetchAnalytics = async () => {
+      setLoading(true);
+      try {
+        const res = await fetch(`/api/bio-links/analytics?timeRange=${timeRange}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        setData(await res.json());
+      } catch (err) {
+        console.error('Failed to load bio-links analytics:', err);
+        toast.error(loadAnalytics);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchAnalytics();
+  }, [timeRange, loadAnalytics]);
 
   const timeSeries = data?.timeSeries || [];
   const links = data?.links || [];
