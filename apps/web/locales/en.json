@@ -1,4 +1,11 @@
 {
+  "bioLinks": {
+    "errors": {
+      "loadAnalytics": "Could not load bio link analytics.",
+      "copyLink": "Could not copy the public link.",
+      "exportSvg": "Could not download the SVG QR code."
+    }
+  },
   "navigation": {
     "crm": "CRM",
     "audienceLists": "Audience Lists",
