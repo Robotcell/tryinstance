@@ -11,6 +11,10 @@
     "light": "#60A5FA",
     "dark": "#1D4ED8"
   },
+  "logo": {
+    "light": "/images/logo.png",
+    "dark": "/images/logo.png"
+  },
   "favicon": {
     "light": "/images/web-app-manifest-192x192.webp",
     "dark": "/favicon.svg"
@@ -218,8 +222,8 @@
   },
   "description": "Instance is the open-source ManyChat alternative for AI sales agents: Instagram DM automation, shared inbox, and CRM you actually own.",
   "logo": {
-    "light": "/images/web-app-manifest-192x192.webp",
-    "dark": "/favicon.svg"
+    "light": "/images/logo.png",
+    "dark": "/images/logo.png"
   },
   "integrations": {
     "ga4": {
