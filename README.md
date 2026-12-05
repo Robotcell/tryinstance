@@ -23,7 +23,7 @@
 
 Turn every comment, Story mention, and DM into a real sales conversation. AI handles the replies, qualifies leads, and books calls while your team stays in control, all on your own server.
 
-## <img src=".github/assets/icons/sparkles.svg" width="20" height="20" align="absmiddle" alt="" /> Features
+## <img src=".github/assets/icons/sparkles.svg" width="19" height="19" align="absmiddle" alt="" /> Features
 
 ### AI Sales Chat and Team Inbox
 
@@ -75,7 +75,7 @@ Connect your favorite AI providers (Groq, OpenAI, Anthropic, Gemini, DeepSeek, x
 
 There is much more inside the app. Browse the [Features Guide](https://tryinstance.vercel.app/docs/features/sales-chat) in the docs to explore every workflow in detail.
 
-## <img src=".github/assets/icons/terminal.svg" width="20" height="20" align="absmiddle" alt="" /> REST API and MCP Server
+## <img src=".github/assets/icons/terminal.svg" width="19" height="19" align="absmiddle" alt="" /> REST API and MCP Server
 
 Connect Claude Desktop, Cursor, Windsurf, Claude Code, or automation tools like Make, Zapier, and n8n directly to your workspace:
 
@@ -92,17 +92,17 @@ npx -y instance-mcp
 Browse the **[instance mcp](https://www.npmjs.com/package/instance-mcp)**
 
 
-## <img src=".github/assets/icons/shield-check.svg" width="20" height="20" align="absmiddle" alt="" /> Built-In Instagram Safety
+## <img src=".github/assets/icons/shield-check.svg" width="19" height="19" align="absmiddle" alt="" /> Built-In Instagram Safety
 
 Instance is built around Meta's official messaging rules so your account stays safe as volume grows. Automated replies respect Instagram's 24-hour messaging window while giving human reps up to 7 days to follow up in Sales Chat. Replies are paced naturally with rate limits and randomized delays, the bot pauses automatically for 30 minutes whenever you reply manually from your phone, and spam comments are hidden before any DM goes out.
 
 
-## <img src=".github/assets/icons/building.svg" width="20" height="20" align="absmiddle" alt="" /> Managed Hosting, Custom Branding & Commercial Licensing
+## <img src=".github/assets/icons/building.svg" width="19" height="19" align="absmiddle" alt="" /> Managed Hosting, Custom Branding & Commercial Licensing
 
 Want us to deploy and manage Instance on your server for your team, or launch a 100% white-label version under your own brand with a commercial license? Check out [Pricing & Custom Licensing](https://tryinstance.vercel.app/pricing).
 
 
-## <img src=".github/assets/icons/zap.svg" width="20" height="20" align="absmiddle" alt="" /> Quickstart
+## <img src=".github/assets/icons/zap.svg" width="19" height="19" align="absmiddle" alt="" /> Quickstart
 
 ### Docker (Recommended)
 
@@ -124,7 +124,7 @@ pnpm dev
 ```
 
 
-## <img src=".github/assets/icons/book-open.svg" width="20" height="20" align="absmiddle" alt="" /> Documentation Directory
+## <img src=".github/assets/icons/book-open.svg" width="19" height="19" align="absmiddle" alt="" /> Documentation Directory
 
 Complete setup guides, feature walkthroughs, API references, and MCP setup instructions are available in our documentation portal:
 
@@ -141,12 +141,12 @@ Complete setup guides, feature walkthroughs, API references, and MCP setup instr
 | **API Reference** | Interactive REST API docs (`/api/v1/*`) and outbound webhooks. | [Read API Reference](https://tryinstance.vercel.app/docs/api-reference/introduction) |
 | **MCP Server** | `instance-mcp` setup for Claude, Cursor, Windsurf, and MCP tools. | [Read MCP Guide](https://tryinstance.vercel.app/docs/mcp/overview) |
 
-## <img src=".github/assets/icons/life-buoy.svg" width="20" height="20" align="absmiddle" alt="" /> Need Help or Custom Deployment?
+## <img src=".github/assets/icons/life-buoy.svg" width="19" height="19" align="absmiddle" alt="" /> Need Help or Custom Deployment?
 
 Looking for a managed deployment, custom scaling, or dedicated support for your brand?
 - **Email**: [support@sumama.me](mailto:support@sumama.me)
 
-## <img src=".github/assets/icons/layers.svg" width="20" height="20" align="absmiddle" alt="" /> Tech Stack
+## <img src=".github/assets/icons/layers.svg" width="19" height="19" align="absmiddle" alt="" /> Tech Stack
 
 - **Frontend**: Next.js 16 (App Router), React 19, next-intl, Tailwind CSS, Lucide Icons, React Flow (`@xyflow/react`), Recharts, Chart.js, Framer Motion
 - **Backend API**: NestJS 11, Express, Class Validator, Passport / NextAuth, Prisma ORM
@@ -157,15 +157,15 @@ Looking for a managed deployment, custom scaling, or dedicated support for your 
 - **Monorepo Engine**: Turborepo, pnpm workspaces
 
 
-## <img src=".github/assets/icons/git-pull-request.svg" width="20" height="20" align="absmiddle" alt="" /> Contributing
+## <img src=".github/assets/icons/git-pull-request.svg" width="19" height="19" align="absmiddle" alt="" /> Contributing
 
 Contributions from the open-source community are warmly welcome! Please review [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines, branch conventions, and development workflows.
 
-## <img src=".github/assets/icons/lock.svg" width="20" height="20" align="absmiddle" alt="" /> Security
+## <img src=".github/assets/icons/lock.svg" width="19" height="19" align="absmiddle" alt="" /> Security
 
 For vulnerability disclosures and security policies, please consult [SECURITY.md](SECURITY.md).
 
-## <img src=".github/assets/icons/scale.svg" width="20" height="20" align="absmiddle" alt="" /> License
+## <img src=".github/assets/icons/scale.svg" width="19" height="19" align="absmiddle" alt="" /> License
 
 - Instance platform (`apps/*`, `packages/*` except `packages/mcp`): [AGPL-3.0 License](LICENSE)
 - `instance-mcp` (`packages/mcp`): [AGPL-3.0 License](packages/mcp/LICENSE)
