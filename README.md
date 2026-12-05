@@ -4,7 +4,7 @@
 
 <p align="center" style="margin-top: 20px">
   <p align="center">
-  The Open Source Manychat Alternative,designed for AI.
+  The Open Source ManyChat Alternative, designed for AI.
   </p>
 </p>
 
@@ -21,17 +21,7 @@
 
 </div>
 
-## Why
-
-Renting your audience back every month makes no sense. Traditional Instagram automation tools charge you more as your audience grows ($15 to $1,000+ a month) and lock your flows, chat history, and leads behind their subscription. Stop paying, and you lose your pipeline.
-
-Instance gives you the entire automation engine, AI sales inbox, and CRM in software you own:
-
-- **No per-contact pricing walls.** Keep 1,000 or 1,000,000 leads in your own database without paying extra as your audience grows.
-- **Built for AI agents, not just static bots.** Go beyond rigid keyword trees with AI that answers questions, handles objections, books meetings, and knows when to hand off to a human.
-- **Use your own AI keys.** Plug in your own AI provider keys directly with zero token markups, plus automatic backup if one provider slows down.
-- **Official Instagram API only.** Built strictly on Meta's official Instagram APIs. No sketchy scraping, no browser hacks, and no Instagram passwords stored.
-- **Safe as you scale.** Smart rate limits, natural reply pacing, automatic pauses when you reply from your phone, and spam comment hiding protect your account out of the box.
+Turn every comment, Story mention, and DM into a real sales conversation. AI handles the replies, qualifies leads, and books calls while your team stays in control, all on your own server.
 
 ---
 
@@ -124,7 +114,7 @@ Want us to deploy and manage Instance on your server for your team, or launch a 
 ### Docker (Recommended)
 
 ```sh
-git clone https://github.com/Instance-sale/instance.git && cd instance
+git clone https://github.com/sumamakhan761/tryinstance.git && cd instance
 cp .env.example .env
 # Add your NEXTAUTH_SECRET and Meta App credentials in .env
 docker compose up -d
@@ -133,7 +123,7 @@ docker compose up -d
 ### Local Development
 
 ```sh
-git clone https://github.com/Instance-sale/instance.git && cd instance
+git clone https://github.com/sumamakhan761/tryinstance.git && cd instance
 pnpm install
 cp .env.example .env
 pnpm db:generate && pnpm db:push
