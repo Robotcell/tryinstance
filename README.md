@@ -75,8 +75,6 @@ Connect your favorite AI providers (Groq, OpenAI, Anthropic, Gemini, DeepSeek, x
 
 There is much more inside the app. Browse the [Features Guide](https://tryinstance.vercel.app/docs/features/sales-chat) in the docs to explore every workflow in detail.
 
----
-
 ## REST API and MCP Server
 
 Connect Claude Desktop, Cursor, Windsurf, Claude Code, or automation tools like Make, Zapier, and n8n directly to your workspace:
@@ -93,19 +91,16 @@ npx -y instance-mcp
 ```
 Browse the **[instance mcp](https://www.npmjs.com/package/instance-mcp)**
 
----
 
 ## Built-In Instagram Safety
 
 Instance is built around Meta's official messaging rules so your account stays safe as volume grows. Automated replies respect Instagram's 24-hour messaging window while giving human reps up to 7 days to follow up in Sales Chat. Replies are paced naturally with rate limits and randomized delays, the bot pauses automatically for 30 minutes whenever you reply manually from your phone, and spam comments are hidden before any DM goes out.
 
----
 
 ## Managed Hosting, Custom Branding & Commercial Licensing
 
 Want us to deploy and manage Instance on your server for your team, or launch a 100% white-label version under your own brand with a commercial license? Check out [Pricing & Custom Licensing](https://tryinstance.vercel.app/pricing).
 
----
 
 ## Quickstart
 
@@ -128,7 +123,6 @@ pnpm db:generate && pnpm db:push
 pnpm dev
 ```
 
----
 
 ## Documentation Directory
 
@@ -147,14 +141,10 @@ Complete setup guides, feature walkthroughs, API references, and MCP setup instr
 | **API Reference** | Interactive REST API docs (`/api/v1/*`) and outbound webhooks. | [Read API Reference](https://tryinstance.vercel.app/docs/api-reference/introduction) |
 | **MCP Server** | `instance-mcp` setup for Claude, Cursor, Windsurf, and MCP tools. | [Read MCP Guide](https://tryinstance.vercel.app/docs/mcp/overview) |
 
----
-
 ## Need Help or Custom Deployment?
 
 Looking for a managed deployment, custom scaling, or dedicated support for your brand?
 - **Email**: [support@sumama.me](mailto:support@sumama.me)
-
----
 
 ## Tech Stack
 
@@ -166,19 +156,14 @@ Looking for a managed deployment, custom scaling, or dedicated support for your 
 - **AI and Integrations**: `@instance/ai-connectors`, `@instance/email-connectors`, `instance-mcp`
 - **Monorepo Engine**: Turborepo, pnpm workspaces
 
----
 
 ## Contributing
 
 Contributions from the open-source community are warmly welcome! Please review [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines, branch conventions, and development workflows.
 
----
-
 ## Security
 
 For vulnerability disclosures and security policies, please consult [SECURITY.md](SECURITY.md).
-
----
 
 ## License
 
