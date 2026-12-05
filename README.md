@@ -23,8 +23,6 @@
 
 Turn every comment, Story mention, and DM into a real sales conversation. AI handles the replies, qualifies leads, and books calls while your team stays in control, all on your own server.
 
----
-
 ## Features
 
 ### AI Sales Chat and Team Inbox
