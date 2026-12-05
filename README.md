@@ -1,27 +1,27 @@
 <div align="center">
 
-# Instance
+<img src="https://github.com/user-attachments/assets/e2a5dbda-c023-4763-a264-f3e908f16389" alt="Instance Logo">
 
-**The open source alternative to Manychat designed for AI: Instagram DM automation, shared inbox, and CRM you actually own.**
+<p align="center" style="margin-top: 20px">
+  <p align="center">
+  The Open Source Manychat Alternative,designed for AI.
+  </p>
+</p>
 
-[**Docs**](https://tryinstance.vercel.app/docs) &nbsp;·&nbsp; [**Docker Quickstart**](https://tryinstance.vercel.app/docs/docker) &nbsp;·&nbsp; [**API Reference**](https://tryinstance.vercel.app/docs/api-reference/introduction) &nbsp;·&nbsp; [**MCP Server**](https://tryinstance.vercel.app/docs/mcp/overview) &nbsp;·&nbsp; [**Pricing & Custom Hosting**](https://tryinstance.vercel.app/pricing)
+[Docs](https://tryinstance.vercel.app/docs) ·&nbsp; [Docker Quickstart](https://tryinstance.vercel.app/docs/docker) ·&nbsp; [API Reference](https://tryinstance.vercel.app/docs/api-reference/introduction) ·&nbsp; [MCP Server](https://tryinstance.vercel.app/docs/mcp/overview) ·&nbsp; [Pricing & Custom Hosting](https://tryinstance.vercel.app/pricing)
 
-Turn every comment, Story mention, and DM into a real sales conversation. AI handles the replies, qualifies leads, and books calls while your team stays in control, all on your own server.
-
-[![Documentation](https://img.shields.io/badge/Docs-tryinstance.vercel.app%2Fdocs-2563EB)](https://tryinstance.vercel.app/docs)
 [![Next.js](https://img.shields.io/badge/Frontend-Next.js%2016-000000?logo=next.js)](apps/web/)
 [![NestJS](https://img.shields.io/badge/Backend-NestJS%2011-E0234E?logo=nestjs)](apps/api/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL%2016-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Redis](https://img.shields.io/badge/Queue-Redis%207%20%7C%20BullMQ-DC382D?logo=redis&logoColor=white)](https://redis.io/)
-[![Instagram Graph API](https://img.shields.io/badge/Instagram-Graph%20API%20v24.0-E4405F?logo=instagram&logoColor=white)](https://developers.facebook.com/)
 [![Turborepo](https://img.shields.io/badge/Monorepo-Turborepo-EF4444?logo=turborepo&logoColor=white)](https://turbo.build/)
 [![Docker](https://img.shields.io/badge/Docker-Containers-2496ED?logo=docker&logoColor=white)](docker-compose.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 
-</div>
+Turn every comment, Story mention, and DM into a real sales conversation. AI handles the replies, qualifies leads, and books calls while your team stays in control, all on your own server.
 
----
+</div>
 
 ## Why
 
